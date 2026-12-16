@@ -46,7 +46,7 @@ Le deuxième script crée une nouvelle base `korv_tests_v5_<horodatage>` et exé
 
 ## Préparation du déploiement Docker
 
-`compose.production.yaml` fournit une base de déploiement séparée de la recette locale : Odoo n'est pas publié directement, PostgreSQL reste sur le réseau Docker et Caddy gère le HTTPS pour `kkokrv-consulting.fr`. Avant le démarrage, configurer le DNS du domaine vers le serveur, autoriser les ports 80/443, puis créer le fichier de secrets local :
+`Dockerfile` construit l'image Odoo 17 avec les modules de `custom_addons`. `compose.production.yaml` fournit une base de déploiement séparée de la recette locale : Odoo n'est pas publié directement, PostgreSQL reste sur le réseau Docker et Caddy gère le HTTPS pour `korv-consulting.fr`. Avant le démarrage, configurer le DNS du domaine vers le serveur, autoriser les ports 80/443, puis créer le fichier de secrets local :
 
 ```bash
 cp .env.production.example .env.production
