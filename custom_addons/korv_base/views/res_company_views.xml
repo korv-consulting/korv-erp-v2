@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_korv" model="ir.ui.view">
+        <field name="name">res.company.form.korv</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="KORV" name="korv">
+                    <group>
+                        <group string="Administration">
+                            <field name="korv_cnps_employer_number"/>
+                            <field name="korv_tax_center"/>
+                        </group>
+                        <group string="Alertes automatiques">
+                            <field name="korv_overdue_reminder_days"/>
+                            <field name="korv_mission_alert_days"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

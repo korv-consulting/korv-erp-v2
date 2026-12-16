@@ -1,0 +1,1 @@
+{'name': 'KORV - Socle', 'version': '17.0.4.0.0', 'author': 'KORV Consulting', 'website': 'https://www.korv.consulting', 'category': 'KORV Consulting Africa', 'summary': "Groupes d'accès et paramètres société communs aux modules KORV", 'depends': ['base', 'mail'], 'data': ['security/korv_security.xml', 'views/res_company_views.xml'], 'installable': True, 'license': 'LGPL-3'}

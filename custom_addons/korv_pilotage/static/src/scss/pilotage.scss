@@ -1,0 +1,35 @@
+.o_korv_dashboard {
+  .o_form_sheet { max-width: 1440px; }
+  .o_korv_hero { background: #123658; color: white; border-radius: 12px; padding: 22px 26px; margin-bottom: 20px; h1 { font-size: 30px; margin: 0 0 6px; } p {margin:0; color:#d5e6f4;} }
+  .o_korv_section { margin: 22px 0; h3 { font-size: 18px; color: #123658; margin: 18px 0 12px; } }
+  .o_korv_tiles { display: grid; grid-template-columns: repeat(auto-fit,minmax(175px,1fr)); gap: 12px; }
+  .o_korv_tile { border: 1px solid #dce5ed; border-radius: 10px; padding: 14px; background: #fff; min-height: 120px; display:flex; flex-direction:column; align-items:flex-start; gap:7px; > span {color:#506478; font-size:13px;} .o_field_widget {font-size:23px; font-weight:650; color:#123658; line-height:1.2;} .btn {padding:0; margin-top:auto; text-align:left;} }
+  .o_korv_alert { border-left:4px solid #c57a28; }
+}
+.o_korv_kanban { padding: 4px; .o_kanban_record_title { color:#123658; } }
+.kb-shell { height:100%; overflow:auto; background:#f3f6fa; color:#172d45; padding:24px; font-family:inherit; }
+.kb-hero { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; background:linear-gradient(115deg,#112c48,#205d7d); color:white; padding:28px; border-radius:18px; }
+.kb-hero h1 { font-size:30px; margin:9px 0; font-weight:700; } .kb-hero p { margin:0; color:#d5e5f0; }
+.kb-filters { display:flex; align-items:end; flex-wrap:wrap; gap:16px; background:white; padding:18px; margin:18px 0 8px; border-radius:12px; }
+.kb-filters label { flex:1; min-width:140px; font-weight:600; } .kb-note { color:#526579; font-size:12px; }
+.kb-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; }
+.kb-kpi,.kb-chart { background:white; border:1px solid #e0e7ef; border-radius:14px; padding:19px; box-shadow:0 3px 12px #16345108; }
+.kb-kpi { text-align:left; color:#172d45; display:flex; flex-direction:column; gap:10px; } .kb-kpi:hover { border-color:#287bb5; } .kb-kpi strong { font-size:clamp(20px,2vw,29px); overflow-wrap:anywhere; } .kb-kpi small,.kb-chart small { color:#366d94; }
+.kb-tabs { display:flex; gap:8px; margin:24px 0 12px; flex-wrap:wrap; } .kb-tabs button { border:0; border-radius:8px; padding:10px 18px; background:#e4ebf3; color:#223c56; } .kb-tabs button.active { background:#173b5b; color:white; }
+.kb-charts { display:grid; grid-template-columns:repeat(auto-fit,minmax(unquote("min(100%,380px)"),1fr)); gap:16px; } .kb-chart h3 { font-size:17px; font-weight:650; } .kb-canvas { height:280px; position:relative; margin:12px 0; } .kb-empty { padding:24px; color:#526579; }
+@media(max-width:600px){.kb-shell{padding:10px}.kb-hero{padding:18px}.kb-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kb-kpi{padding:12px}.kb-canvas{height:240px}}
+
+.kb-layout { display:grid; grid-template-columns:224px minmax(0,1fr); gap:22px; padding:0; align-items:start; }
+.kb-side { position:sticky; top:0; min-height:100vh; background:#142c46; color:white; padding:23px 15px; border-radius:0 12px 12px 0; }
+.kb-brand { font-size:22px; font-weight:800; letter-spacing:.04em; margin:4px 8px 26px; }.kb-brand span { display:block; font-size:11px; color:#a1bbd2; letter-spacing:.16em; }
+.kb-side p { font-size:10px; font-weight:700; letter-spacing:.12em; color:#a6bfd3; margin:24px 8px 9px; }
+.kb-side-nav { display:flex; flex-direction:column; gap:4px; }.kb-side-nav button,.kb-user-link { border:0;background:transparent;color:#e5edf5;padding:11px 9px;border-radius:8px;text-align:left;width:100%; }.kb-side-nav button:hover,.kb-user-link:hover,.kb-side-nav button.active { background:#315879;color:white; }
+.kb-main { min-width:0;padding:24px 24px 28px 0; }.kb-tabs { display:none; }
+@media(max-width:900px){.kb-layout { display:block; padding:12px; }.kb-side { position:static; min-height:0; border-radius:12px; padding:12px; }.kb-side p,.kb-brand { margin:5px 0; }.kb-side-nav { flex-direction:row; flex-wrap:wrap; }.kb-side-nav button,.kb-user-link { width:auto;padding:7px 10px; }.kb-main { padding:14px 0; }.kb-side-nav:first-of-type { display:none; }.kb-tabs { display:flex; }}
+
+/* KORV - Correction du contraste */
+.kb-hero h1,
+.kb-hero h2 {
+    color: #ffffff !important;
+}
+

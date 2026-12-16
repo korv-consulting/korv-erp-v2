@@ -1,0 +1,29 @@
+modules 19
+python 124
+xml 88
+csv 11
+javascript 2
+manifest_entries 99
+PASS
+PASS Comptes — constaté : ['ALID', 'OCP', 'SCS', 'TAM'] ; attendu : ['ALID', 'OCP', 'SCS', 'TAM']
+PASS Effectifs historiques — constaté : [25, 26, 27] ; attendu : [25, 26, 27]
+PASS CRA historiques — constaté : 78 ; attendu : 78
+PASS Pointages historiques à générer — constaté : 2420 ; attendu : 2420
+PASS Périodes historiques non chevauchantes — constaté : True ; attendu : True
+PASS Identifiants anonymes uniques — constaté : 27 ; attendu : 27
+PASS Présences novembre — constaté : 551 ; attendu : 551
+PASS Absences novembre — constaté : 3 ; attendu : 3
+PASS HS novembre — constaté : 237 ; attendu : 237
+PASS 3 entrées partielles de test — constaté : [5, 5, 16] ; attendu : [5, 5, 16]
+PASS Jours ouvrés de la grille de novembre — constaté : 22 ; attendu : 22
+PASS Ventilation journalière réalisable — constaté : True ; attendu : True
+PASS Somme des lignes TAM — constaté : 9883632 ; attendu : 9883632
+PASS Écart TAM préservé (document non validé) — constaté : 588139 ; attendu : 588139
+PASS Solde documentaire ALID — constaté : 2175000 ; attendu : 2175000
+PASS Assurance 27 MAD simulée — constaté : 413100 ; attendu : 413100
+PASS Solde caisse simulation — constaté : 860000 ; attendu : 860000
+PASS Solde avance simulation — constaté : 50000 ; attendu : 50000
+PASS FIXTURE
+PASS Python scripts et JSON
+PASS syntaxe shell
+Tests Odoo en execution : non realises (pas de serveur Docker disponible).

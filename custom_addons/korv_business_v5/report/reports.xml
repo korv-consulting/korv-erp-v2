@@ -1,0 +1,158 @@
+<odoo>
+ <record id="paper_cra_landscape" model="report.paperformat"><field name="name">CRA collectif KORV A4 paysage</field><field name="format">A4</field><field name="orientation">Landscape</field><field name="margin_top">12</field><field name="margin_bottom">12</field><field name="margin_left">8</field><field name="margin_right">8</field></record>
+ <record id="report_cra_action" model="ir.actions.report"><field name="name">CRA collectif client</field><field name="model">korv.timesheet</field><field name="report_type">qweb-pdf</field><field name="report_name">korv_business_v5.report_cra</field><field name="report_file">korv_business_v5.report_cra</field><field name="paperformat_id" ref="paper_cra_landscape"/></record>
+ <template id="report_cra">
+  <t t-call="web.html_container">
+   <t t-set="first" t-value="docs._korv_collective()"/>
+   <t t-set="days" t-value="docs._korv_export_days()"/>
+   <t t-set="company" t-value="first.company_id"/>
+   <t t-call="web.external_layout">
+    <div class="page" style="font-size:10px;color:#405565">
+     <h2 style="font-size:20px;color:#213547;border-bottom:1px solid #dfe7ed;padding-bottom:8px">CRA collectif — <span t-out="company.name"/></h2>
+     <p><strong>Client :</strong> <span t-out="first.partner_id.name"/> | <strong>Période :</strong> <span t-field="first.period_start"/> au <span t-field="first.period_end"/></p>
+     <p>A = absent, C = congé, R = repos, F = férié, H = hors période travaillée. Heures normales + HS. Périodes scindées par blocs de 14 jours pour la lisibilité.</p>
+     <t t-foreach="range(0,len(days),14)" t-as="start">
+      <table class="table table-sm table-bordered" style="font-size:9px">
+       <thead style="background:#edf3f7;color:#486274">
+        <tr><th>MAD / mission</th><th t-foreach="days[start:start+14]" t-as="day"><span t-out="day.strftime('%d/%m')"/></th></tr>
+       </thead>
+       <tbody>
+        <tr t-foreach="docs.sorted(lambda r: r.employee_id.name or '')" t-as="r">
+         <td><span t-out="r.employee_id.name"/><br/><span t-out="r.assignment_id.name"/></td>
+         <td t-foreach="days[start:start+14]" t-as="day" t-out="r._korv_grid(day)"/>
+        </tr>
+       </tbody>
+      </table>
+     </t>
+     <h4>Synthèse de la période</h4>
+     <table class="table table-sm table-bordered">
+      <thead style="background:#edf3f7;color:#486274"><tr><th>MAD / mission</th><th>Jours travaillés</th><th>Absences (j)</th><th>Heures normales</th><th>HS réelles</th><th>Quantité facturable</th></tr></thead>
+      <tbody>
+       <tr t-foreach="docs" t-as="r">
+        <td><span t-out="r.employee_id.name"/> — <span t-out="r.assignment_id.name"/></td>
+        <td t-out="sum(r.korv_day_ids.mapped('worked_days'))"/>
+        <td><span t-field="r.absence_days"/></td>
+        <td><span t-field="r.korv_hours_normal"/></td>
+        <td><span t-field="r.overtime_hours"/></td>
+        <td><span t-field="r.quantity"/> <span t-field="r.billing_unit"/></td>
+       </tr>
+      </tbody>
+     </table>
+     <h4>Annexe — Heures supplémentaires par MAD et date</h4>
+     <table class="table table-sm table-bordered">
+      <thead style="background:#edf3f7;color:#486274"><tr><th>MAD</th><th>Date</th><th>Début (heure décimale)</th><th>Fin (heure décimale)</th><th>HS réelles</th><th>HS facturables</th><th>Nature</th><th>Motif</th></tr></thead>
+      <tbody>
+       <tr t-foreach="docs.mapped('korv_day_ids.hs_ids').sorted('date')" t-as="h">
+        <td t-out="h.employee_id.name"/>
+        <td><span t-field="h.date"/></td>
+        <td><span t-field="h.start_hour"/></td>
+        <td><span t-field="h.end_hour"/></td>
+        <td><span t-field="h.hours"/></td>
+        <td><span t-field="h.billable_hours"/></td>
+        <td><span t-field="h.kind"/></td>
+        <td><span t-field="h.reason"/></td>
+       </tr>
+      </tbody>
+     </table>
+     <br/>
+     <div class="row"><div class="col-6"><strong>Pour KORV — Nom, date et signature</strong><br/><br/><br/></div><div class="col-6"><strong>Pour le client — Nom, date, cachet et signature</strong><br/><br/><br/></div></div>
+    </div>
+   </t>
+  </t>
+ </template>
+ <record id="report_disbursement_action" model="ir.actions.report"><field name="name">Bon de décaissement KORV</field><field name="model">korv.mission.advance</field><field name="report_type">qweb-pdf</field><field name="report_name">korv_business_v5.report_disbursement</field><field name="report_file">korv_business_v5.report_disbursement</field></record>
+ <template id="report_disbursement">
+  <t t-call="web.html_container">
+   <t t-foreach="docs" t-as="o">
+    <t t-set="company" t-value="o.company_id"/>
+    <t t-call="web.external_layout">
+     <div class="page">
+      <h2 style="color:#173952">BON DE DÉCAISSEMENT</h2>
+      <h4 t-field="o.name"/>
+      <p t-if="o.state not in ('paid','closed')"><strong>NON DÉCAISSÉ — NE VAUT PAS REÇU</strong></p>
+      <table class="table table-sm table-bordered">
+       <tbody>
+        <tr><td>Client</td><td><span t-field="o.partner_id.name"/></td></tr>
+        <tr><td>Bénéficiaire / MAD</td><td><span t-field="o.employee_id.name"/></td></tr>
+        <tr><td>Mission</td><td><span t-field="o.assignment_id.name"/></td></tr>
+        <tr><td>Objet</td><td><span t-field="o.purpose"/></td></tr>
+        <tr><td>Date de remise</td><td><span t-field="o.disbursement_date"/></td></tr>
+        <tr><td>Mode</td><td><span t-field="o.payment_method"/></td></tr>
+        <tr><td>Référence de transfert / reçu</td><td><span t-field="o.payment_reference"/></td></tr>
+        <tr><td>À justifier avant le</td><td><span t-field="o.due_date"/></td></tr>
+       </tbody>
+      </table>
+      <h3 style="background:#edf3f7;padding:12px">Total remis : <span t-field="o.disbursed"/></h3>
+      <p t-out="o.currency_id.amount_to_text(o.disbursed)"/>
+      <p>Je reconnais avoir reçu le montant indiqué au titre de l’avance de mission et m’engage à justifier son utilisation et à restituer le reliquat.</p>
+      <div class="row mt-4">
+       <div class="col-4"><strong>Approbateur</strong><p t-field="o.approver_id.name"/><p>Signature</p></div>
+       <div class="col-4"><strong>Finance / caissier</strong><p t-field="o.paid_by.name"/><p>Signature</p></div>
+       <div class="col-4"><strong>Bénéficiaire</strong><p t-field="o.employee_id.name"/><div t-if="o.receipt_signature"><img t-att-src="image_data_uri(o.receipt_signature)" style="max-width:145px;max-height:70px"/></div><p t-else="">Signature et date</p></div>
+      </div>
+      <p t-if="o.acknowledged_at">Réception constatée le <span t-field="o.acknowledged_at"/> par <span t-field="o.acknowledged_by.name"/>.</p>
+     </div>
+    </t>
+   </t>
+  </t>
+ </template>
+ <record id="report_proposal_action" model="ir.actions.report"><field name="name">Proposition commerciale KORV / Proforma</field><field name="model">sale.order</field><field name="report_type">qweb-pdf</field><field name="report_name">korv_business_v5.report_proposal</field><field name="report_file">korv_business_v5.report_proposal</field></record>
+ <template id="report_proposal">
+  <t t-call="web.html_container">
+   <t t-foreach="docs" t-as="o">
+    <t t-set="company" t-value="o.company_id"/>
+    <t t-call="web.external_layout">
+     <div class="page" style="color:#173952;font-size:12px">
+      <h2 t-if="o.korv_document_kind == 'proforma'">FACTURE PROFORMA — NON COMPTABILISÉE</h2>
+      <h2 t-else="">PROPOSITION COMMERCIALE</h2>
+      <h4 t-field="o.name"/>
+      <p><strong>Client :</strong> <span t-field="o.partner_id.name"/> — <span t-field="o.partner_id.city"/><br/><strong>Date :</strong> <span t-field="o.date_order"/><br/><strong>Validité :</strong> <span t-field="o.validity_date"/><br/><strong>Objet :</strong> <span t-field="o.client_order_ref"/></p>
+      <div t-if="o.korv_proposal_context"><h4>Contexte et besoin</h4><p t-field="o.korv_proposal_context"/></div>
+      <div t-if="o.korv_proposal_scope"><h4>Périmètre et méthodologie</h4><p t-field="o.korv_proposal_scope"/></div>
+      <div t-if="o.korv_proposal_deliverables"><h4>Livrables et calendrier</h4><p t-field="o.korv_proposal_deliverables"/></div>
+      <h4>Proposition financière</h4>
+      <table class="table table-sm table-bordered">
+       <thead style="background:#edf3f7;color:#486274"><tr><th>Prestation</th><th>Qté</th><th>Prix unitaire</th><th>Taxes</th><th>Montant HT</th></tr></thead>
+       <tbody>
+        <t t-foreach="o.order_line" t-as="line">
+         <tr t-if="not line.display_type"><td><span t-field="line.name"/></td><td><span t-field="line.product_uom_qty"/></td><td><span t-field="line.price_unit"/></td><td t-out="', '.join(line.tax_id.mapped('name'))"/><td><span t-field="line.price_subtotal"/></td></tr>
+         <tr t-else=""><td colspan="5"><span t-field="line.name"/></td></tr>
+        </t>
+       </tbody>
+      </table>
+      <div class="text-end"><p>HT : <span t-field="o.amount_untaxed"/></p><p>Taxes : <span t-field="o.amount_tax"/></p><h4>Total TTC : <span t-field="o.amount_total"/></h4></div>
+      <p><strong>Conditions de règlement :</strong> <span t-field="o.payment_term_id.name"/></p>
+      <p t-if="o.korv_proposal_terms" t-field="o.korv_proposal_terms"/>
+      <p>Pour acceptation : nom, date et signature.</p>
+     </div>
+    </t>
+   </t>
+  </t>
+ </template>
+<record id="report_ppe_handover_action" model="ir.actions.report"><field name="name">Bon de remise EPI</field><field name="model">korv.mad.requirement</field><field name="report_type">qweb-pdf</field><field name="report_name">korv_business_v5.report_ppe_handover</field><field name="report_file">korv_business_v5.report_ppe_handover</field></record>
+<template id="report_ppe_handover">
+ <t t-call="web.html_container">
+  <t t-foreach="docs" t-as="o">
+   <t t-set="company" t-value="o.company_id"/>
+   <t t-call="web.external_layout">
+    <div class="page">
+     <h2>BON DE REMISE D’ÉQUIPEMENTS</h2>
+     <p>Référence : EPI/<span t-out="o.id"/></p>
+     <p>Client : <span t-field="o.partner_id"/></p>
+     <p>Bénéficiaire : <span t-field="o.employee_id"/></p>
+     <p>Affectation : <span t-field="o.assignment_id"/></p>
+     <table class="table table-sm">
+      <thead><tr><th>Équipement</th><th>Quantité</th><th>Échéance</th></tr></thead>
+      <tbody><tr><td><span t-field="o.name"/></td><td><span t-field="o.quantity"/></td><td><span t-field="o.expiry_date"/></td></tr></tbody>
+     </table>
+     <p>Date effective de remise : <span t-field="o.handover_date"/></p>
+     <p>Je reconnais la réception de l’équipement décrit ci-dessus.</p>
+     <div class="row"><div class="col-6">Responsable KORV : <span t-field="o.received_by"/><br/><br/>Signature :</div><div class="col-6">Bénéficiaire :<br/><img t-if="o.handover_signature" t-att-src="image_data_uri(o.handover_signature)" style="max-height:90px;max-width:250px;"/><br/><br/>Signature :</div></div>
+    </div>
+   </t>
+  </t>
+ </t>
+</template>
+<record id="report_authorisation_action" model="ir.actions.report"><field name="name">Autorisation de décaissement</field><field name="model">korv.mission.advance</field><field name="report_type">qweb-pdf</field><field name="report_name">korv_business_v5.report_authorisation</field><field name="report_file">korv_business_v5.report_authorisation</field></record>
+<template id="report_authorisation"><t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-set="company" t-value="o.company_id"/><t t-call="web.external_layout"><div class="page"><h2>AUTORISATION DE DÉCAISSEMENT</h2><p style="color:#a34825"><strong>Ne constitue pas un reçu de remise des fonds.</strong></p><p>Référence : <span t-field="o.name"/></p><p>Client : <span t-field="o.partner_id"/></p><p>Bénéficiaire : <span t-field="o.employee_id"/></p><p>Objet : <span t-field="o.purpose"/></p><h3>Montant approuvé : <span t-field="o.amount"/></h3><p>Approbateur : <span t-field="o.approver_id"/> — <span t-field="o.approved_at"/></p><p>Justification attendue le : <span t-field="o.due_date"/></p><p>La finance contrôle la disponibilité des fonds avant la remise. Le bon de décaissement est émis séparément lors du paiement effectif.</p></div></t></t></t></template>
+</odoo>

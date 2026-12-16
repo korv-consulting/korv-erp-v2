@@ -1,0 +1,9 @@
+<odoo>
+ <record id="action_interactive" model="ir.actions.client"><field name="name">Cockpit interactif KORV</field><field name="tag">korv_interactive_cockpit</field></record>
+ <record id="menu_root" model="ir.ui.menu"><field name="action" eval="'ir.actions.client,%d' % ref('action_interactive')"/></record>
+ <record id="menu_dashboard" model="ir.ui.menu"><field name="action" eval="'ir.actions.client,%d' % ref('action_interactive')"/></record>
+ <menuitem id="menu_classic" name="Cockpit classique" parent="menu_root" action="action_dashboard" sequence="90"/>
+ <menuitem id="menu_admin" name="Administration" parent="menu_root" groups="base.group_system" sequence="100"/>
+ <menuitem id="menu_users" name="Utilisateurs et droits" parent="menu_admin" action="base.action_res_users" sequence="10" groups="base.group_system"/>
+ <menuitem id="menu_groups" name="Groupes et permissions" parent="menu_admin" action="base.action_res_groups" sequence="20" groups="base.group_system"/>
+</odoo>

@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_crm_company_size_user,access.crm.company_size.user,model_crm_company_size,base.group_user,1,0,0,0
+access_crm_company_size_manager,access.crm.company_size.manager,model_crm_company_size,sales_team.group_sale_manager,1,1,1,1
+access_crm_activity_area_user,access.crm.activity_area.user,model_crm_activity_area,base.group_user,1,0,0,0
+access_crm_activity_area_manager,access.crm.activity_area.manager,model_crm_activity_area,sales_team.group_sale_manager,1,1,1,1
+access_crm_contract_type_user,access.crm.contract_type.user,model_crm_contract_type,base.group_user,1,0,0,0
+access_crm_contract_type_manager,access.crm.contract_type.manager,model_crm_contract_type,sales_team.group_sale_manager,1,1,1,1

@@ -1,0 +1,15 @@
+{
+    'name': 'KORV Business V5.1.1 — Espaces métier',
+    'version': '17.0.5.1.1', 'author': 'KORV Consulting', 'license': 'LGPL-3',
+    'category': 'Services',
+    'summary': 'CRM, objectifs, documents rapides, pointage, achats MAD et avances de mission',
+    'depends': ['korv_pilotage', 'korv_staffing', 'korv_project', 'korv_invoice_improvements',
+                'sale_management', 'purchase_stock', 'hr_expense', 'hr_recruitment', 'hr_holidays', 'hr_contract', 'project'],
+    'external_dependencies': {'python': ['xlsxwriter']},
+    'data': ['security/groups.xml', 'security/ir.model.access.csv', 'security/rules.xml',
+             'data/sequence.xml', 'data/renewal.xml', 'views/crm.xml', 'views/targets.xml', 'views/daily.xml',
+             'views/advances.xml', 'views/purchases.xml', 'views/collective_purchase.xml', 'views/cra_purchase.xml', 'views/documents.xml',
+             'report/reports.xml', 'views/navigation.xml'],
+    'assets': {'web.assets_backend': ['korv_business_v5/static/src/scss/v5.scss']},
+    'installable': True, 'application': True,
+}

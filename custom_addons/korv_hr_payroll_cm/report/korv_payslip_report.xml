@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_korv_payslip" model="ir.actions.report">
+        <field name="name">Bulletin de paie</field>
+        <field name="model">korv.payslip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">korv_hr_payroll_cm.report_korv_payslip</field>
+        <field name="report_file">korv_hr_payroll_cm.report_korv_payslip</field>
+        <field name="print_report_name">'%s' % object.name</field>
+        <field name="binding_model_id" ref="model_korv_payslip"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_korv_payslip">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="slip">
+                <t t-call="web.external_layout">
+                    <t t-set="cur" t-value="slip.currency_id"/>
+                    <div class="page" style="font-size: 12px;">
+                        <h3 class="text-center mb-1">BULLETIN DE PAIE</h3>
+                        <p class="text-center text-muted">
+                            Période du <span t-field="slip.date_from"/> au <span t-field="slip.date_to"/>
+                            <t t-if="slip.number"> - N° <span t-out="slip.number"/></t>
+                        </p>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <strong>Employeur</strong><br/>
+                                <span t-out="slip.company_id.name"/><br/>
+                                <t t-if="slip.company_id.korv_cnps_employer_number">N° CNPS employeur : <span t-out="slip.company_id.korv_cnps_employer_number"/><br/></t>
+                                <t t-if="slip.company_id.vat">NIU : <span t-out="slip.company_id.vat"/></t>
+                            </div>
+                            <div class="col-6">
+                                <strong>Salarié</strong><br/>
+                                <span t-out="slip.employee_id.name"/>
+                                <t t-if="slip.employee_id.matricule"> - Matricule <span t-out="slip.employee_id.matricule"/></t><br/>
+                                Poste : <span t-out="slip.job_id.name or slip.employee_id.job_title or ''"/><br/>
+                                <t t-if="slip.contract_id.korv_cnps_number">N° CNPS : <span t-out="slip.contract_id.korv_cnps_number"/><br/></t>
+                                Date d'entrée : <span t-field="slip.contract_id.date_start"/>
+                            </div>
+                        </div>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr class="table-light">
+                                    <th>Rubrique</th>
+                                    <th class="text-end">Base</th>
+                                    <th class="text-end">Taux</th>
+                                    <th class="text-end">Gains</th>
+                                    <th class="text-end">Retenues</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="slip.line_ids.filtered(lambda l: l.category != 'employer')" t-as="line">
+                                    <tr t-att-class="'fw-bold table-light' if line.category == 'total' else ''">
+                                        <td t-out="line.name"/>
+                                        <td class="text-end"><t t-if="line.base" t-out="line.base" t-options="{'widget': 'monetary', 'display_currency': cur}"/></td>
+                                        <td class="text-end"><t t-if="line.rate"><span t-out="line.rate"/> %</t></td>
+                                        <td class="text-end"><t t-if="line.amount &gt; 0" t-out="line.amount" t-options="{'widget': 'monetary', 'display_currency': cur}"/></td>
+                                        <td class="text-end"><t t-if="line.amount &lt; 0" t-out="-line.amount" t-options="{'widget': 'monetary', 'display_currency': cur}"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <h5 class="mt-3">Charges patronales</h5>
+                        <table class="table table-sm table-bordered">
+                            <tbody>
+                                <t t-foreach="slip.line_ids.filtered(lambda l: l.category == 'employer')" t-as="line">
+                                    <tr>
+                                        <td t-out="line.name"/>
+                                        <td class="text-end"><span t-out="line.base" t-options="{'widget': 'monetary', 'display_currency': cur}"/></td>
+                                        <td class="text-end"><span t-out="line.rate"/> %</td>
+                                        <td class="text-end"><span t-out="line.amount" t-options="{'widget': 'monetary', 'display_currency': cur}"/></td>
+                                    </tr>
+                                </t>
+                                <tr class="fw-bold">
+                                    <td colspan="3">Coût total employeur</td>
+                                    <td class="text-end"><span t-field="slip.employer_cost"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="row mt-4">
+                            <div class="col-6 offset-6 border p-2 text-center">
+                                <strong>NET À PAYER : <span t-field="slip.net"/></strong>
+                            </div>
+                        </div>
+                        <p class="text-muted mt-4" style="font-size: 10px;">
+                            Dans votre intérêt et pour vous aider à faire valoir vos droits, conservez ce bulletin de paie sans limitation de durée.
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,687 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+        <record id="crm.crm_lead_action_pipeline" model="ir.actions.act_window">
+            <field name="name">Cycle de vie d’un Client</field>
+        </record>
+
+        <!-- Formulaire d'Opportunité  -->
+        <record id="crm_lead_custom_form" model="ir.ui.view">
+            <field name="name">crm.lead.form</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='stage_id']" position="after">
+                    <field name="need_activity_reminder" invisible="1"/>
+                    <field name="last_interaction_date" invisible="1"/>
+                    <field name="days_since_last_stage_update" invisible="1"/>
+                    <field name="create_date" invisible="1"/>
+                    <field name="has_activity" invisible="1"/>
+                </xpath>
+
+                <xpath expr="//sheet" position="before">
+                    <div class="alert alert-secondary text-center o_form_header mb-0" role="alert" 
+                        invisible="stage_name == 'Approved' or stage_name == 'Won' or days_since_last_stage_update &lt;= 15">
+                        
+                        <!-- <i class="fa fa-exclamation-triangle me-2"/> -->
+                        <i class="fa fa-check-circle-o me-2"/> 
+                        
+                        <strong invisible="has_activity">
+                            Premier contact à effectuer !
+                        </strong>
+                        
+                        <strong invisible="not has_activity">
+                            Relance à effectuer !
+                        </strong>
+                        
+                        <br/>
+                        <span>
+                            Recommandation ! Cet élément n'a reçu aucun contact, relance ou activité pour le rappel.
+                        </span>
+                    </div>
+
+                    <!-- <div class="alert alert-danger text-center o_form_header mb-0" 
+                        role="alert" invisible="not need_activity_reminder">
+                        
+                        <i class="fa fa-exclamation-triangle me-2"/>
+                        
+                       <strong invisible="last_interaction_date">
+                            Action requise : Premier contact à effectuer !
+                        </strong>
+                        
+                        <strong invisible="not last_interaction_date">
+                            Action requise : Relance à effectuer !
+                        </strong>
+                        
+                        <br/>
+                        <span>
+                            Attention ! Cet élément n'a reçu aucun contact, relance ou activité dans le délai maximum imparti à cette étape commerciale.
+                        </span>
+                    </div> -->
+                </xpath>
+
+               <xpath expr="//field[@name='name']" position="attributes">
+                    <attribute name="placeholder">Nom de l'opportunité</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='recurring_plan']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+
+               <xpath expr="//field[@name='recurring_plan']/following-sibling::span" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='stage_id']" position="after">
+                    <field name="stage_name" invisible="1"/>
+                </xpath>
+
+                <xpath expr="//group[@name='opportunity_partner']//field[@name='partner_id']" position="attributes">
+                        <attribute name="invisible">stage_name not in ['Approved', 'Won']</attribute>
+                </xpath>
+
+                <xpath expr="//group[@name='opportunity_partner']//field[@name='partner_id']" position="after">
+                    <field name="activity_area_id"/>
+                    <field name="company_size_id"/>
+                </xpath>
+                
+                <xpath expr="//field[@name='email_from']" position="attributes">
+                    <attribute name="on_change">1</attribute>
+                    <attribute name="required">not phone</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='phone']" position="attributes">
+                    <attribute name="on_change">1</attribute>
+                    <attribute name="required">not email_from</attribute>
+                </xpath>
+    
+                <xpath expr="//div[hasclass('o_row') and field[@name='email_from']]" position="after">
+                    <field name="email_from2" string="Email 2" widget="email"/>
+                </xpath>
+
+                <xpath expr="//div[hasclass('o_row') and field[@name='phone']]" position="after">
+                    <field name="phone2" string="Téléphone 2" widget="phone"/>
+                </xpath>
+
+                <xpath expr="//group[@name='opportunity_partner']//field[@name='lost_reason_id']" position="before">
+                    <!-- <field name="company_revenue" widget="monetary" options="{'currency_field': 'company_currency'}"/> -->
+                    <field name="company_creation_date"/>
+                </xpath>
+
+                <xpath expr="//field[@name='user_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='user_id']" position="after">
+                    <field name="number_of_employees"/>
+                    <field name="company_revenue" widget="monetary" options="{'currency_field': 'company_currency'}"/>
+                    <field name="department_id"/>
+                    <field name="employee_id"/>
+                </xpath>
+
+                <xpath expr="//page[@name='internal_notes']" position="attributes">
+                    <attribute name="string">Description du besoin</attribute>
+                </xpath>
+
+                <xpath expr="//page[@name='internal_notes']//field[@name='description']" position="before">
+                    <field name="interested_service" placeholder="Produit / service d’intérêt" class="mt40 mb40" style="width: 50%;"/>
+                </xpath>
+
+                <xpath expr="//field[@name='date_deadline']" position="attributes">
+                    <attribute name="string">Date d'échéance</attribute>
+                </xpath>
+
+                <xpath expr="//page[@name='lead']//field[@name='team_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+
+                <xpath expr="//group[@name='lead_partner']//field[@name='state_id']"
+                    position="attributes">
+                    <attribute name="placeholder">Région / État</attribute>
+                </xpath>
+
+                <xpath expr="//page[@name='lead']//div[contains(@class,'o_address_format')]//field[@name='state_id']"
+                    position="attributes">
+                    <attribute name="placeholder">Région / État</attribute>
+                </xpath>
+
+                <xpath expr="//page[@name='lead']//field[@name='team_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='day_open']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='day_close']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+
+                <xpath expr="//group[@name='Misc']//field[@name='company_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+
+                <xpath expr="//page[@name='lead']//field[@name='function']" position="after">
+                    <field name="contact_email" string="Email" widget="email"/>
+                </xpath>
+
+                <xpath expr="//page[@name='lead']//group[contains(@class, 'mt48') and div/field[@name='contact_name']]" position="after">
+                    <group string="Contact Secondaire" >
+                        <label for="contact_name2"/>
+                        <div class="o_row">
+                            <field name="contact_name2" placeholder="Nom du contact"/>
+                            <field name="title2_id" placeholder="Title" domain="[]" options="{&quot;no_open&quot;: True}"/>
+                        </div>
+                        <field name="function2" string="Poste"/>
+                        <field name="contact_email2" string="Email" widget="email"/>
+                        <label for="mobile2"/>
+                        <div class="o_row">
+                            <field name="mobile2" id="mobile2" widget="phone" string="Mobile"/>
+                        </div>
+                    </group>
+                </xpath>
+
+                <!-- Lead -->
+                <xpath expr="//field[@name='day_open']" position="before">
+                    <field name="has_consent_contact"/>
+                    <field name="perceived_interest_level"/>
+                    <field name="perceived_urgency_level"/>
+                    <field name="lead_status"/>
+                </xpath>
+
+               <!-- Onglets Cycle de vie -->
+                <xpath expr="//page[@name='lead']" position="after">
+
+                    <!-- Prospect --> invisible="stage_name in ['Lead']
+                    <page name="prospect" string="Prospect" invisible="stage_name in ['Lead']">
+
+                        <group string="Budget et Décision">
+
+                            <group>
+                                <field name="budget_available"/>
+                                <field name="estimated_budget" widget="monetary" options="{'currency_field': 'company_currency'}"/>
+                            </group>
+
+                            <group>
+                                <field name="decision_target_date"/>
+                                <field name="authority_level"/>
+                            </group>
+
+                        </group>
+
+                        <group string="Suivi">
+                            <group>
+                                <field name="next_action"/>
+                                <field name="next_action_date"/>
+                            </group>
+
+                        </group>
+
+                    </page>
+
+                    <!-- Besoin confirmé -->
+                    <!-- invisible="stage_name in ['Lead', 'Prospect']" -->
+                    <page name="validated_need" string="Besoin confirmé" invisible="stage_name in ['Lead']" >
+
+                        <group string="Validation du besoin">
+                            <group>
+                                <field name="needs_validated" />
+                            </group>
+                            <group>
+                                <field name="confirmed_budget"/>
+                            </group>
+                        </group>
+
+                        <group string="Définition du besoin">
+                            <group>
+                              <field name="functional_requirement_description"/>
+                            </group>
+                            <group>
+                                <field name="expected_business_value"/>
+                            </group>
+                        </group>
+
+                        <group string="Budget">
+                            <group>
+                                <label for="budget_range_min" string="Budget min."/>
+                                <div class="o_row">
+                                    <field name="budget_range_min" widget="monetary" options="{'currency_field': 'company_currency'}"/>
+                                </div>
+                            </group>
+                            <group>
+                                <label for="budget_range_max" string="Budget max."/>
+                                <div class="o_row">
+                                    <field name="budget_range_max" widget="monetary" options="{'currency_field': 'company_currency'}"/>
+                                </div>
+                            </group>
+                        </group>
+
+                        <group string="Planification et Décision">
+                            <group>
+                                <field name="decision_criteria"/>
+                                <field name="desired_start_date"/>
+                            </group>
+                            <group>
+                                <field name="identified_risks"/>
+                            </group>
+                        </group>
+
+                    </page>
+
+                    <!-- Opportunité -->
+                    <!-- invisible="stage_name in ['Lead', 'Prospect', 'Besoin confirmé']" -->
+                    <page name="opportunity" string="Opportunité" invisible="stage_name in ['Lead', 'Prospect']" >
+
+                        <group string="Qualification">
+                            <group>
+                                <field name="opportunity_qualified"/>
+                            </group>
+                            <group>
+                                <field name="business_priority"/>
+                            </group>
+                        </group>
+
+                        <group string="Prévisions de closing">
+                            <group class="o_line">
+                                <field name="estimated_deal_amount" readonly="1" invisible="not estimated_deal_amount" string="Ancien montant (historique)"/>
+                                <field name="closing_probability" readonly="1" invisible="not closing_probability" string="Ancienne probabilité (historique)"/>
+                            </group>
+                            <group>
+                                <field name="estimated_closing_date" readonly="1" invisible="not estimated_closing_date" string="Ancienne date de signature (historique)"/>
+                            </group>
+                        </group>
+
+                        <group string="Analyse financière">
+                            <group>
+                                <field name="estimated_cost" widget="monetary" options="{'currency_field': 'company_currency'}"/>
+                            </group>
+                            <group>
+                                <field name="target_margin"/>
+                            </group>
+                        </group>
+
+                        <group string="Environnement stratégique">
+                            <group>
+                                <field name="competition_present"/>
+                            </group>
+                            <group>
+                                <field name="internal_capacity_available"/>
+                            </group>
+                        </group>
+
+                    </page>
+
+                    <!-- Proposition -->
+                    <!-- invisible="stage_name in ['Lead', 'Prospect', 'Besoin confirmé', 'Opportunité']" -->
+                    <page name="proposal" string="Proposition" invisible="stage_name in ['Lead', 'Prospect']" >
+
+                        <group string="Envoi de l’offre">
+                            <group>
+                                <field name="proposal_sent"/>
+                            </group>
+                            <group>
+                                <field name="proposal_sent_date"/>
+                            </group>
+                        </group>
+
+                        <group string="Détails financiers">
+                            <group>
+                                <field name="company_currency" invisible="1"/>
+                                <field name="proposed_amount" widget="monetary" options="{'currency_field': 'company_currency'}"/>
+                                <field name="proposed_discount"/>
+                            </group>
+                            <group>
+                                <field name="offer_validity_date"/>
+                            </group>
+                        </group>
+
+                        <group string="Suivi et Feedback">
+                            <group>
+                                <field name="follow_up_date"/>
+                            </group>
+                            <group>
+                                <field name="initial_client_feedback"/>
+                            </group>
+                        </group>
+
+                    </page>
+
+                    <!-- Négociation -->
+                    <!-- invisible="stage_name not in ['Négociation', 'Client', 'Fidélisation']" -->
+                    <page name="negotiation" string="Négociation" invisible="stage_name not in ['Négociation', 'Approved', 'Won']" >
+
+                        <group string="Statut">
+                            <group>
+                                <field name="negotiation_active"/>
+                            </group>
+                            <group>
+                                <field name="internal_go_no_go"/>
+                            </group>
+                        </group>
+
+                        <group string="Points négociés">
+                            <group>
+                                <field name="negotiated_points" widget="selection"/>
+                            </group>
+                            <group>
+                                <field name="requested_discount"/>
+                                <field name="granted_discount"/>
+                            </group>
+                        </group>
+
+                        <group string="Risque et suivi">
+                            <group>
+                                <field name="main_loss_risk"/>
+                                <field name="updated_closing_probability"/>
+                            </group>
+                            <group>
+                                <field name="final_decision_expected_date"/>
+                                <field name="last_client_feedback"/>
+                            </group>
+                        </group>
+
+                    </page>
+
+                    <!-- Client --> 
+                    <!-- invisible="stage_name not in ['Client', 'Fidélisation']" -->
+                    <page name="client" string="Approved" invisible="stage_name not in ['Négociation', 'Approved', 'Won']" >
+                        <group string="Informations Contrat">
+                            <group>
+                                <field name="is_client_active" class="oe_inline"/>
+                                <field name="contract_type_id"/>
+                            </group>
+
+                            <group>
+                                <field name="contract_start_date"/>
+                                <label for="contract_duration_months" string="Durée du contrat"/>
+                                <div class="o_row">
+                                    <field name="contract_duration_months" id="contract_duration_months"/>
+                                    <field name="contract_duration_unit"/>
+                                </div>
+                            </group>
+
+                          
+                            <group>
+                                <field name="signed_contract" class="oe_inline"/>
+                                <field name="signed_contract_date"/>
+                            </group>
+
+                            <group>
+                                <field name="contract_amount" widget="monetary" options="{'currency_field': 'company_currency'}"/>
+                            </group>
+
+                        </group>
+                    </page>
+
+                    <!-- Fidélisation -->
+                    <!-- invisible="stage_name not in ['Fidélisation']" -->
+                    <page name="loyalty" string="Won" invisible="stage_name not in ['Won']" >
+
+                        <group string="Statut client">
+                            <group>
+                                <field name="recurring_client"/>
+                                <field name="renewal_date"/>
+                            </group>
+                            <group>
+                                <field name="renewal_planned"/>
+                            </group>
+                        </group>
+
+                        <group string="Satisfaction et CLV">
+                            <field name="satisfaction_rate"/>
+                            <field name="nps"/>
+                            <field name="customer_lifetime_value"/>
+                        </group>
+
+                        <group string="Upsell / Cross-sell">
+                            <field name="upsell_done"/>
+                            <field name="cross_sell_done"/>
+                        </group>
+
+                    </page>
+                    
+                </xpath>
+                
+            </field>
+        </record>
+
+        <!-- Formulaire de perte d'opportunité -->
+        <record id="crm_lead_lost_view_form_inherit" model="ir.ui.view">
+            <field name="name">crm.lead.lost.form.inherit</field>
+            <field name="model">crm.lead.lost</field>
+            <field name="inherit_id" ref="crm.crm_lead_lost_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='lost_reason_id']" position="attributes">
+                    <attribute name="required">1</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Liste -->
+        <record id="crm_lead_custom_tree" model="ir.ui.view">
+            <field name="name">crm.lead.custom.tree</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='email_from']" position="after">
+                    <field name="department_id"/>
+                    <field name="employee_id"/>
+                </xpath>
+
+                <xpath expr="//field[@name='user_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                    <attribute name="optional">hide</attribute>
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="base.XAF" model="res.currency">
+            <field name="position">after</field>
+        </record>
+        
+        <!-- Form in the modal -->
+        <record id="crm_quick_create_opportunity_custom_form" model="ir.ui.view">
+            <field name="name">crm.quick.create.opportunity.form.inherit</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.quick_create_opportunity_form"/>
+            <field name="arch" type="xml">
+                
+                <xpath expr="//field[@name='name']" position="attributes">
+                    <attribute name="placeholder">Nom de l'opportunité</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='email_from']" position="attributes">
+                    <attribute name="on_change">1</attribute>
+                    <attribute name="required">not phone</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='phone']" position="attributes">
+                    <attribute name="on_change">1</attribute>
+                    <attribute name="required">not email_from</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="stage_id" invisible="1"/> 
+                </xpath>
+
+                <xpath expr="//field[@name='stage_id']" position="after">
+                    <field name="stage_name" invisible="1"/>
+                </xpath>
+
+                <xpath expr="//field[@name='partner_id']" position="attributes">
+                        <attribute name="invisible">stage_name not in ['Client', 'Fidélisation']</attribute>
+                </xpath>              
+
+            </field>
+        </record>
+
+        <!-- Kanban -->
+        <record id="crm_lead_custom_kanban" model="ir.ui.view">
+            <field name="name">crm.lead.custom.kanban</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_case_kanban_view_leads"/>
+            <field name="arch" type="xml">
+
+
+                <xpath expr="//t[contains(@t-name, 'card') or contains(@t-name, 'kanban-box')]/div" position="attributes">
+                    <attribute name="t-attf-class">
+                        oe_kanban_global_click #{record.need_activity_reminder.raw_value ? 'border border-danger bg-danger-light shadow-sm' : ''}
+                    </attribute>
+                </xpath>
+              
+                <xpath expr="//field[@name='stage_id']" position="attributes">
+                    <attribute name="domain">[]</attribute>
+                </xpath>
+
+                 <!-- Étape 1 : Charger le champ dans la liste des champs disponibles -->
+                <xpath expr="//kanban" position="inside">
+                    <field name="activity_area_id"/>
+                    <field name="email_from"/>
+                    <field name="phone"/>
+                    <field name="employee_id"/>
+                </xpath>
+
+                <xpath expr="//div[contains(@class, 'oe_kanban_bottom_left')]/field[@name='priority']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+
+                <!-- 3. Masquer l'avatar du commercial (user_id) -->
+                <xpath expr="//div[contains(@class, 'oe_kanban_bottom_right')]/field[@name='user_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+
+                <xpath expr="//span[@t-if='record.partner_id.value']" position="after">
+
+                    <div t-if="record.activity_area_id.raw_value" class="text-muted small text-truncate">
+                        <i class="fa fa-briefcase me-1" title="Secteur d'activité"/> 
+                        <field name="activity_area_id"/>
+                    </div>
+
+                    <div t-if="record.email_from.raw_value" class="text-muted text-truncate">
+                        <i class="fa fa-envelope me-1"/> <field name="email_from"/>
+                    </div>
+
+                    <div t-if="record.phone.raw_value" class="text-muted">
+                        <i class="fa fa-phone me-1"/> <field name="phone"/>
+                    </div>
+
+                </xpath>
+
+                <xpath expr="//div[contains(@class, 'oe_kanban_bottom_right')]/field[@name='user_id']" position="before">
+
+                    <!-- Définition du tableau de couleurs (Hexadécimales douces/pastels) -->
+                    <t t-set="colors" t-value="['#E06666', '#F4B400', '#4285F4', '#0F9D58', '#AB47BC', '#00ACC1', '#FF7043']"/>
+                    <!-- Calcul de l'index basé sur l'ID de l'employé pour fixer sa couleur unique -->
+                    <t t-set="color_index" t-value="record.employee_id.raw_value % colors.length"/>
+
+                        <xpath expr="//div[contains(@class, 'oe_kanban_content') or contains(@class, 'o_kanban_record_body')]" position="inside">
+                            <!-- On détermine la date de référence : date de dernière action, sinon date de création -->
+                            <field name="need_activity_reminder" invisible="1"/>
+                            <field name="last_interaction_date" invisible="1"/>
+                            <field name="create_date" invisible="1"/>
+                            <field name="has_activity" invisible="1"/>
+
+                            <t t-set="last_date" t-value="record.last_interaction_date.raw_value || record.create_date.raw_value"/>
+                            
+                            <t t-if="last_date">
+
+                                <!-- 1. Calcul initial du nombre de jours bruts -->
+                                <t t-set="days_raw" t-value="record.last_interaction_date.raw_value ? Math.floor((new Date() - new Date(record.last_interaction_date.raw_value)) / (1000 * 60 * 60 * 24)) : 0"/>
+                                <!-- <t t-set="days_raw" t-value="Math.floor((new Date() - new Date(last_date)) / (1000 * 60 * 60 * 24))"/> -->
+
+                                <!-- 2. Détermination de la valeur affichée (Jours, Mois ou Années) -->
+                                <t t-set="time_value" t-value="days_raw &gt;= 365 ? Math.floor(days_raw / 365) : (days_raw &gt;= 30 ? Math.floor(days_raw / 30) : days_raw)"/>
+
+                                <!-- 3. Détermination de l'unité correspondante (j, m, a) -->
+                                <t t-set="time_unit" t-value="days_raw &gt;= 365 ? 'an(s)' : (days_raw &gt;= 30 ? 'mois' : 'jour(s)')"/>
+
+                                <!-- 4. Construction de la phrase complète pour l'infobulle (title) -->
+                                <t t-set="time_text" t-value="days_raw &gt;= 365 ? (time_value + ' an(s)') : (days_raw &gt;= 30 ? (time_value + ' mois') : (time_value + ' jour(s)'))"/>
+
+                                <t t-set="stage_name" t-value="record.stage_id ? record.stage_id.value.toLowerCase() : ''"/>
+
+                                <!-- 2. Affichage du bloc UNIQUEMENT si l'étape n'est ni "approved" ni "won" -->
+                                <!-- &amp;&amp; days_raw &gt; 15 -->
+                                <div t-if="stage_name !== 'approved' &amp;&amp; stage_name !== 'won' &amp;&amp; days_raw &gt; 15" class="mt-2 mb-2">
+
+                                    <!-- Calcul initial du nombre de jours bruts -->
+                                    <t t-set="days_raw" t-value="Math.floor((new Date() - new Date(last_date)) / (1000 * 60 * 60 * 24))"/>
+
+                                    <!-- Détermination de la valeur affichée (Jours, Mois ou Années) -->
+                                    <t t-set="time_value" t-value="days_raw &gt;= 365 ? Math.floor(days_raw / 365) : (days_raw &gt;= 30 ? Math.floor(days_raw / 30) : days_raw)"/>
+
+                                    <!-- Détermination de l'unité correspondante (j, m, a) -->
+                                    <t t-set="time_unit" t-value="days_raw &gt;= 365 ? 'an(s)' : (days_raw &gt;= 30 ? 'mois' : 'jour(s)')"/>
+
+                                    <!-- Construction de la phrase complète pour l'infobulle (title) -->
+                                    <t t-set="time_text" t-value="days_raw &gt;= 365 ? (time_value + ' an(s)') : (days_raw &gt;= 30 ? (time_value + ' mois') : (time_value + ' jour(s)'))"/>
+
+                                    <t t-set="action_text" t-value="record.has_activity.raw_value ? 'Relance à effectuer ' : 'Premier contact à effectuer '"/>
+
+                                    <span t-if="record.need_activity_reminder.raw_value" class="badge bg-danger text-white" t-att-title="action_text + ' (Aucune activité depuis ' + time_text + ')'">
+                                        <i class="fa fa-exclamation-triangle me-1"/> 
+                                        <t t-if="!record.has_activity.raw_value">Premier contact : </t>
+                                        <t t-if="record.has_activity.raw_value">Relance : </t>
+                                        <t t-out="time_value"/> <t t-out="time_unit"/>
+                                    </span>
+
+                                    <span t-if="!record.need_activity_reminder.raw_value" class="badge bg-secondary border-0 text-bg-light" t-att-title="action_text + (record.has_activity.raw_value ? '(Dernière interaction il y a ' + time_text + ')' : '')">
+                                        <i class="fa fa-check-circle-o me-1 text-success"/> 
+                                        <t t-if="!record.has_activity.raw_value">Suivi initial </t>
+                                        <t t-if="record.has_activity.raw_value">Suivi relance  </t>
+                                        <!-- <t t-out="record.has_activity.raw_value ? time_value : ''"/> <t t-out="record.has_activity.raw_value ? time_unit : ''"/> -->
+                                    </span>
+
+                                </div>
+
+                            </t>
+                            
+                        </xpath>
+
+                    <t t-if="record.employee_id.raw_value">
+                        
+                        <!-- Badge rond coloré avec le titre au survol strict -->
+                        <span class="me-1 rounded-circle d-inline-flex align-items-center justify-content-center text-white" 
+                            t-attf-style="width: 25px; height: 25px; font-size: 12px; font-weight: bold; background-color: #{colors[color_index]};"
+                            t-att-title="'Assigné à ' + record.employee_id.value">
+                        
+                            <t t-esc="record.employee_id.value ? record.employee_id.value.split(' ').map(n =&gt; n[0]).join('').toUpperCase().substring(0, 2) : ''"/>
+                        </span>
+
+                    </t>
+
+                    <t t-if="record.user_id.raw_value">
+
+                        <span class="me-1 rounded-circle d-inline-flex align-items-center justify-content-center text-white" 
+                            t-attf-style="width: 25px; height: 25px; font-size: 12px; font-weight: bold; background-color: #{colors[color_index]};"
+                            t-att-title="'Créé par ' + record.user_id.value">
+                            
+                            <t t-esc="record.user_id.value ? record.user_id.value.split(' ').map(n =&gt; n[0]).join('').toUpperCase().substring(0, 2) : ''"/>
+                        </span>
+                    </t>
+                    
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="crm.crm_lead_action_pipeline" model="ir.actions.act_window">
+            <field name="domain">[('stage_id.active', '=', True)]</field>
+        </record>
+
+       <!-- Filter -->
+       <record id="crm_lead_custom_filter" model="ir.ui.view">
+            <field name="name">crm.lead.custom.filter</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.view_crm_case_opportunities_filter"/>
+            <field name="arch" type="xml">
+              
+                <xpath expr="//filter[@name='assigned_to_me']" position="replace"/>
+
+            </field>
+        </record>
+        
+</odoo>

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_korv_payslip" model="ir.sequence">
+            <field name="name">Bulletins de paie</field>
+            <field name="code">korv.payslip</field>
+            <field name="prefix">BP/%(year)s/%(month)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Barèmes 2026 : IRPP (CGI), RAV et TDL à faire valider par votre expert paie -->
+        <record id="bracket_irpp_1" model="korv.payroll.bracket">
+            <field name="bracket_type">irpp</field>
+            <field name="lower_bound">0</field>
+            <field name="upper_bound">2000000</field>
+            <field name="rate">10</field>
+        </record>
+        <record id="bracket_irpp_2" model="korv.payroll.bracket">
+            <field name="bracket_type">irpp</field>
+            <field name="lower_bound">2000000</field>
+            <field name="upper_bound">3000000</field>
+            <field name="rate">15</field>
+        </record>
+        <record id="bracket_irpp_3" model="korv.payroll.bracket">
+            <field name="bracket_type">irpp</field>
+            <field name="lower_bound">3000000</field>
+            <field name="upper_bound">5000000</field>
+            <field name="rate">25</field>
+        </record>
+        <record id="bracket_irpp_4" model="korv.payroll.bracket">
+            <field name="bracket_type">irpp</field>
+            <field name="lower_bound">5000000</field>
+            <field name="rate">35</field>
+        </record>
+        <record id="bracket_rav_1" model="korv.payroll.bracket">
+            <field name="bracket_type">rav</field>
+            <field name="lower_bound">50000</field>
+            <field name="upper_bound">100000</field>
+            <field name="amount">750</field>
+        </record>
+        <record id="bracket_rav_2" model="korv.payroll.bracket">
+            <field name="bracket_type">rav</field>
+            <field name="lower_bound">100000</field>
+            <field name="upper_bound">200000</field>
+            <field name="amount">1950</field>
+        </record>
+        <record id="bracket_rav_3" model="korv.payroll.bracket">
+            <field name="bracket_type">rav</field>
+            <field name="lower_bound">200000</field>
+            <field name="upper_bound">300000</field>
+            <field name="amount">3250</field>
+        </record>
+        <record id="bracket_rav_4" model="korv.payroll.bracket">
+            <field name="bracket_type">rav</field>
+            <field name="lower_bound">300000</field>
+            <field name="upper_bound">400000</field>
+            <field name="amount">4550</field>
+        </record>
+        <record id="bracket_rav_5" model="korv.payroll.bracket">
+            <field name="bracket_type">rav</field>
+            <field name="lower_bound">400000</field>
+            <field name="upper_bound">500000</field>
+            <field name="amount">5850</field>
+        </record>
+        <record id="bracket_rav_6" model="korv.payroll.bracket">
+            <field name="bracket_type">rav</field>
+            <field name="lower_bound">500000</field>
+            <field name="upper_bound">600000</field>
+            <field name="amount">7150</field>
+        </record>
+        <record id="bracket_rav_7" model="korv.payroll.bracket">
+            <field name="bracket_type">rav</field>
+            <field name="lower_bound">600000</field>
+            <field name="upper_bound">700000</field>
+            <field name="amount">8450</field>
+        </record>
+        <record id="bracket_rav_8" model="korv.payroll.bracket">
+            <field name="bracket_type">rav</field>
+            <field name="lower_bound">700000</field>
+            <field name="upper_bound">800000</field>
+            <field name="amount">9750</field>
+        </record>
+        <record id="bracket_rav_9" model="korv.payroll.bracket">
+            <field name="bracket_type">rav</field>
+            <field name="lower_bound">800000</field>
+            <field name="upper_bound">900000</field>
+            <field name="amount">11050</field>
+        </record>
+        <record id="bracket_rav_10" model="korv.payroll.bracket">
+            <field name="bracket_type">rav</field>
+            <field name="lower_bound">900000</field>
+            <field name="upper_bound">1000000</field>
+            <field name="amount">12350</field>
+        </record>
+        <record id="bracket_rav_11" model="korv.payroll.bracket">
+            <field name="bracket_type">rav</field>
+            <field name="lower_bound">1000000</field>
+            <field name="amount">13000</field>
+        </record>
+        <record id="bracket_tdl_1" model="korv.payroll.bracket">
+            <field name="bracket_type">tdl</field>
+            <field name="lower_bound">62000</field>
+            <field name="upper_bound">75000</field>
+            <field name="amount">250</field>
+        </record>
+        <record id="bracket_tdl_2" model="korv.payroll.bracket">
+            <field name="bracket_type">tdl</field>
+            <field name="lower_bound">75000</field>
+            <field name="upper_bound">100000</field>
+            <field name="amount">500</field>
+        </record>
+        <record id="bracket_tdl_3" model="korv.payroll.bracket">
+            <field name="bracket_type">tdl</field>
+            <field name="lower_bound">100000</field>
+            <field name="upper_bound">125000</field>
+            <field name="amount">750</field>
+        </record>
+        <record id="bracket_tdl_4" model="korv.payroll.bracket">
+            <field name="bracket_type">tdl</field>
+            <field name="lower_bound">125000</field>
+            <field name="upper_bound">200000</field>
+            <field name="amount">1000</field>
+        </record>
+        <record id="bracket_tdl_5" model="korv.payroll.bracket">
+            <field name="bracket_type">tdl</field>
+            <field name="lower_bound">200000</field>
+            <field name="upper_bound">250000</field>
+            <field name="amount">1250</field>
+        </record>
+        <record id="bracket_tdl_6" model="korv.payroll.bracket">
+            <field name="bracket_type">tdl</field>
+            <field name="lower_bound">250000</field>
+            <field name="upper_bound">300000</field>
+            <field name="amount">1500</field>
+        </record>
+        <record id="bracket_tdl_7" model="korv.payroll.bracket">
+            <field name="bracket_type">tdl</field>
+            <field name="lower_bound">300000</field>
+            <field name="upper_bound">500000</field>
+            <field name="amount">2000</field>
+        </record>
+        <record id="bracket_tdl_8" model="korv.payroll.bracket">
+            <field name="bracket_type">tdl</field>
+            <field name="lower_bound">500000</field>
+            <field name="amount">2500</field>
+        </record>
+    </data>
+</odoo>

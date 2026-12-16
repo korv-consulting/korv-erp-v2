@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- FORM VIEW -->
+    <record id="custom_employee_form" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.custom</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Matricule avant nom -->
+            <xpath expr="//field[@name='name']" position="before">
+                <label for="matricule" string="Matricule"/>
+                <field name="matricule"/>
+            </xpath>
+
+            <!-- Email privé editable -->
+            <xpath expr="//page[@name='personal_information']//field[@name='private_email']" position="attributes">
+                <attribute name="readonly">0</attribute>
+            </xpath>
+
+            <!-- Gender options -->
+            <xpath expr="//page[@name='personal_information']//field[@name='gender']" position="attributes">
+                <attribute name="options">{'no_create': True, 'no_open': True}</attribute>
+            </xpath>
+
+            <!-- Emergency Contact 1/2 -->
+            <xpath expr="//group[@name='emergency']/field[@name='emergency_phone']" position="after">
+                <field name="family_link_id"/>
+
+                <separator string="Contact 2"/>
+                <field name="emergency_contact2"/>
+                <field name="emergency_phone2"/>
+                <field name="family_link_id2"/>
+            </xpath>
+
+            <!-- Ajout onglet documents -->
+            <xpath expr="//notebook" position="inside">
+                <page name="documents" string="Documents">
+                    <group>
+                        <field name="pdf_documents" widget="many2many_binary" accept="application/pdf"/>
+                    </group>
+                </page>
+            </xpath>
+
+            <!-- Téléphone perso custom (si besoin) -->
+            <xpath expr="//group[.//field[@name='mobile_phone']]" position="inside">
+                <!-- <div class="row"> -->
+                    <div class="col-12 d-flex align-items-center">
+                        <label for="private_phone" class="fw-bold me-2"/>
+                        <field name="private_phone" string="Téléphone Personnel" widget="phone"/>
+                    </div>
+                <!-- </div> -->
+
+            </xpath>
+            <xpath expr="//field[@name='coach_id']" position="after">
+                <!-- <div class="row">
+                    <div class="col-12 d-flex align-items-center mb-2">
+                        <label for="joining_date" class="fw-bold me-2"/> -->
+                        <field name="joining_date" string="Date d'embauche" widget="date"/>
+                    <!-- </div>
+                </div> -->
+            </xpath>
+
+            <!-- Ajout d'un onglet Récapitulatif Congés -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Solde des Congés" name="leave_summary">
+                    <group string="Résumé des Allocations &amp; Prises">
+                        <field name="allocation_display" string="Allocations"/>
+                        <field name="show_leaves" invisible="1"/>
+                    </group>
+                    <field name="allocation_count" invisible="1"/>
+                    <!-- Liste des allocations actives de l'employé -->
+                    <field name="allocation_ids" readonly="1">
+                        <tree string="Allocations de Congés">
+                            <field name="holiday_status_id" string="Type de congé"/>
+                            <field name="number_of_days_display" string="Jours alloués"/>
+                            <field name="custom_leaves_taken" string="Pris"/>
+                            <field name="custom_leaves_remaining" string="Restants" 
+                               decoration-danger="custom_leaves_remaining &lt;= 0" 
+                               decoration-success="custom_leaves_remaining &gt; 0"/>
+                            <!-- <field name="leaves_taken" string="Pris"/> -->
+                            <!-- <field name="max_leaves" string="Total"/> -->
+                            <field name="state" widget="badge" decoration-info="state == 'draft'" 
+                                decoration-warning="state == 'confirm'" decoration-success="state == 'validate'"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- TREE VIEW -->
+    <record id="custom_employee_tree" model="ir.ui.view">
+        <field name="name">hr.employee.tree.inherit.custom</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="matricule"/>
+            </xpath>
+
+            <xpath expr="//field[@name='job_id']" position="replace"/>
+
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="job_id"/>
+            </xpath>
+            <xpath expr="//field[@name='parent_id']" position="after">
+                <field name="joining_date"/>
+            </xpath>
+            <xpath expr="//field[@name='activity_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+                <attribute name="optional">hide</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='activity_date_deadline']" position="attributes">
+                <attribute name="invisible">1</attribute>
+                <attribute name="optional">hide</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

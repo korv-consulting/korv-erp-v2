@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_form_korv_loss" model="ir.ui.view">
+        <field name="name">crm.lead.form.korv.loss</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Analyse de perte" name="korv_loss" invisible="active">
+                    <group>
+                        <group>
+                            <field name="loss_date"/>
+                            <field name="winning_competitor"/>
+                            <field name="price_gap"/>
+                        </group>
+                        <group>
+                            <field name="future_recontact_possible"/>
+                            <field name="potential_recontact_date" invisible="not future_recontact_possible"/>
+                        </group>
+                    </group>
+                    <field name="lessons_learned" placeholder="Leçons apprises..."/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

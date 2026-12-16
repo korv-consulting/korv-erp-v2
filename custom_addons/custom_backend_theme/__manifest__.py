@@ -1,0 +1,1 @@
+{'name': 'KORV Design System', 'version': '17.0.4.0.0', 'depends': ['web'], 'assets': {'web.assets_backend': ['custom_backend_theme/static/src/scss/backend.scss']}, 'installable': True, 'license': 'LGPL-3'}

@@ -1,0 +1,70 @@
+# Vérification initiale en lecture seule. Des écarts sont normaux après des tests manuels.
+from odoo import fields
+if env.cr.dbname!='korv_recette_metier':raise RuntimeError('Base korv_recette_metier uniquement.')
+E=env.sudo() if hasattr(env,'sudo') else env
+c=E.company
+company=[('company_id','=',c.id)]
+params=E['ir.config_parameter'].sudo()
+marker=lambda x:'korv.metier.v1.%s.%s'%(c.id,x)
+errors=[]
+def check(label,value,expected):
+    ok=value==expected
+    if not ok:errors.append(label)
+    print(('OK' if ok else 'ECART'),label,'—',value,'/ attendu',expected,flush=True)
+def records(model,domain):return E[model].sudo().search(domain)
+check('Devise',c.currency_id.name,'XAF')
+for stage in ('partners','sales','documents','tam_contract','tam_historical_1','tam_historical_2','tam_historical_3','tam_current','health','other_purchases','vendor_bill','costs','treasury','advances','collection','recruitment','internal_it','expenses'):
+    check('Étape '+stage,params.get_param(marker(stage)),'1')
+customers=records('res.partner',company+[('ref','in',['RECETTE-METIER-'+x for x in ('TAM','SCS','ALID','OCP')])])
+check('Comptes commerciaux',len(customers),4)
+tam=customers.filtered(lambda r:r.ref=='RECETTE-METIER-TAM')
+check('Opportunités',len(records('crm.lead',company+[('partner_id','in',customers.ids)])),7)
+ocp=customers.filtered(lambda r:r.ref=='RECETTE-METIER-OCP')
+check('Opportunités OCP sans montant validé',sum(records('crm.lead',company+[('partner_id','in',ocp.ids)]).mapped('expected_revenue')),0)
+missions=records('korv.assignment',company+[('partner_id','in',tam.ids),('employee_id.name','=like','[SIM] TAM-MAD-%')])
+check('Affectations TAM',len(missions),27)
+sheets=records('korv.timesheet',[('assignment_id','in',missions.ids)])
+for start,end,count in [('2026-08-24','2026-09-22',25),('2026-09-23','2026-10-23',26),('2026-10-24','2026-11-24',27)]:
+    selected=sheets.filtered(lambda r:str(r.period_start)==start and str(r.period_end)==end)
+    check('CRA '+start+' au '+end,len(selected),count)
+nov=sheets.filtered(lambda r:str(r.period_start)=='2026-10-24' and str(r.period_end)=='2026-11-24')
+check('Présences novembre (cumul source)',sum(nov.korv_day_ids.mapped('worked_days')),551)
+check('Absences novembre (cumul source)',sum(nov.mapped('absence_days')),3)
+check('HS novembre (cumul source)',sum(nov.mapped('overtime_hours')),237)
+check('CRA novembre exportables',len(nov.filtered(lambda r:r.state in ('validated','invoiced'))),27)
+check('CRA novembre libellés selon fin de période',len(nov.filtered(lambda r:r.period_label=='novembre 2026')),27)
+check('CRA de la période courante',len(sheets.filtered(lambda r:str(r.period_start)==params.get_param(marker('current_start')) and str(r.period_end)==params.get_param(marker('current_end')))),27)
+check('CRA totaux initiaux',len(sheets),105)
+for ref,total in [('RECETTE-TAM-DOC-2026-11',9883632),('RECETTE-ALID-ACOMPTE-2026-12',700000)]:
+    inv=records('account.move',company+[('ref','=',ref),('move_type','=','out_invoice')])
+    check('Brouillon documentaire '+ref,len(inv.filtered(lambda m:m.state=='draft')),1)
+    check('Montant lignes '+ref,round(sum(inv.mapped('amount_total')),2),total)
+for code,n,total in [('ASSURANCE',27,413100),('EPI',3,135000),('MEDICAL',3,60000)]:
+    po=records('purchase.order',company+[('partner_ref','=','RECETTE-METIER-'+code)])
+    check('Lignes achat '+code,len(po.order_line),n)
+    check('HT achat '+code,round(sum(po.mapped('amount_untaxed')),2),total)
+check('Couvertures maladie en vigueur',len(records('korv.mad.requirement',company+[('assignment_id','in',missions.ids),('category','=','health'),('state','=','active')])),27)
+costs=records('korv.cra.purchase.cost',company+[('assignment_id','in',missions.ids)])
+check('Imputations achat aux CRA',len(costs),2)
+check('Imputations distinctes',len(costs.mapped('source_line_id')),2)
+check('Montant imputé initial',round(sum(costs.mapped('cost')),2),30600)
+adv=records('korv.mission.advance',company+[('assignment_id','in',missions.ids)])
+check('Avances simulées',len(adv),4)
+check('États des avances',sorted(adv.mapped('state')),['approved','draft','paid','submitted'])
+check('Montant décaissé',sum(adv.mapped('disbursed')),150000)
+check('Justifications',sum(adv.mapped('justified')),90000)
+check('Reliquat',sum(adv.mapped('returned')),10000)
+check('Avance à justifier',sum(adv.mapped('open_amount')),50000)
+check('Frais à refacturer',sum(adv.mapped('to_rebill')),90000)
+check('Exposition estimée des avances',sum(adv.mapped('exposure')),140000)
+journal=records('account.journal',company+[('code','=','KTM')])
+check('Caisse fictive KTM',len(journal),1)
+if len(journal)==1:
+    grouped=E['account.move.line'].sudo().read_group(company+[('parent_state','=','posted'),('account_id','=',journal.default_account_id.id)],['balance:sum'],[])
+    check('Solde de caisse KTM',round(grouped[0]['balance'] if grouped else 0,2),860000)
+check('Facture client CRA de simulation comptabilisée',len(records('account.move',company+[('partner_id','in',tam.ids),('move_type','=','out_invoice'),('state','=','posted'),('korv_cra_order_id','!=',False)])),1)
+check('Mandats de simulation',len(records('hr.job',company+[('name','=like','[SIMULATION] %')])),3)
+check('Candidatures fictives',len(records('hr.applicant',company+[('email_from','=like','metier-candidat-%')])),13)
+check('Notes de frais internes',len(records('hr.expense',company+[('name','=like','[SIMULATION] %')])),2)
+print('VERIFICATION METIER OK' if not errors else 'VERIFICATION METIER : ECARTS — '+', '.join(errors),flush=True)
+if errors:raise RuntimeError('Écarts de recette initiale. Vérifier les messages ci-dessus; ne pas relancer après des tests sans comprendre les modifications.')

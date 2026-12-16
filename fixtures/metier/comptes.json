@@ -1,0 +1,309 @@
+{
+  "schema": 1,
+  "devise": "XAF",
+  "reference_historique": "2026-12-13",
+  "comptes": {
+    "TAM": {
+      "name": "TRACTAFRIC MOTORS Cameroun SA",
+      "relation": "client",
+      "city": "Douala",
+      "source": "Facture_KORV-TAM-0004_MAD_2026-11.docx; historique opérationnel communiqué par KORV",
+      "note": "Client MAD historique. Les affectations et tarifs individuels de recette sont simulés; aucun contrat signé ni paiement réel importé."
+    },
+    "SCS": {
+      "name": "SCS",
+      "relation": "qualified",
+      "source": "Compte commercial communiqué par KORV; nom de fichier Facture_Acompte_KORV_SCS_Option_2_Corrigee.pdf",
+      "note": "Relation avec ALID INDUSTRIES à confirmer. Aucun engagement, facture ou règlement au nom de SCS déduit du document ALID."
+    },
+    "ALID": {
+      "name": "ALID INDUSTRIES",
+      "relation": "client",
+      "city": "Douala",
+      "source": "Facture_Acompte_KORV_SCS_Option_2_Corrigee.pdf",
+      "note": "Destinataire explicitement identifié de la facture d'acompte. Classification de recette; statut commercial actuel non vérifié."
+    },
+    "OCP": {
+      "name": "OCP Cameroun",
+      "relation": "qualified",
+      "source": "Échanges commerciaux KORV d'août à octobre 2026",
+      "note": "Besoin chauffeur/officier de transport; aucun contrat signé, tarif client définitif ou paiement confirmé. Nom d'usage, dénomination légale à compléter."
+    }
+  },
+  "tam_periodes": [
+    {
+      "label": "Septembre 2026",
+      "debut": "2026-08-24",
+      "fin": "2026-09-22",
+      "effectif": 25,
+      "origine": "Effectif et période communiqués; identités, présences et HS simulées"
+    },
+    {
+      "label": "Octobre 2026",
+      "debut": "2026-09-23",
+      "fin": "2026-10-23",
+      "effectif": 26,
+      "origine": "Effectif communiqué; période de test déduite entre les deux périodes connues, à confirmer"
+    },
+    {
+      "label": "Novembre 2026",
+      "debut": "2026-10-24",
+      "fin": "2026-11-24",
+      "effectif": 27,
+      "origine": "Effectif et cumuls mensuels anonymisés du fichier corrigé 27 MAD; ventilation journalière et taux HS simulés."
+    }
+  ],
+  "tam_document": {
+    "fichier": "Facture_KORV-TAM-0004_MAD_2026-11.docx",
+    "numero_affiche": "KORV-TAM-0003",
+    "date": "2026-12-11",
+    "objet": "Mise à disposition des 27 MAD & Paie novembre 2026",
+    "lignes": [
+      {
+        "libelle": "Mise à disposition des 27 MAD TAM/KORV – Paie et charges sociales 2026-10",
+        "montant": 7645803
+      },
+      {
+        "libelle": "Provision 13e mois – 2026-09",
+        "montant": 588139
+      },
+      {
+        "libelle": "Assurance maladie",
+        "montant": 413100
+      },
+      {
+        "libelle": "Régularisation à effectuer (MAD)",
+        "montant": 429100
+      },
+      {
+        "libelle": "Honoraires de gestion KORV – 10% sur débours",
+        "montant": 807490
+      }
+    ],
+    "total_affiche": 9295493,
+    "total_lignes": 9883632,
+    "ecart": 588139,
+    "tva_affichee": 0,
+    "anomalies": "Le fichier porte 0004 mais le numéro interne est 0003. L'objet indique 27 MAD et novembre; les observations indiquent 26, les lignes portent 2026-10 et 2026-09. L'écart entre la somme des lignes et le total affiché égale la provision de 13e mois. Aucun arbitrage comptable ni fiscal effectué. Ne pas comptabiliser ce brouillon."
+  },
+  "scs_alid_document": {
+    "fichier": "Facture_Acompte_KORV_SCS_Option_2_Corrigee.pdf",
+    "numero": "FA-2026-12-001",
+    "date": "2026-12-09",
+    "destinataire": "ALID INDUSTRIES",
+    "reference": "Proforma n° 0002",
+    "total_previsionnel": 2875000,
+    "acompte": 700000,
+    "solde": 2175000,
+    "tva_affichee": 0,
+    "echeance": "À réception",
+    "note": "Acompte facturé selon le document; aucun encaissement confirmé. Le rapport SCS/ALID reste à confirmer."
+  },
+  "ocp": {
+    "besoin": "Mise à disposition d’un chauffeur / officier de transport",
+    "salaire_net_mensuel_indicatif": 200000,
+    "autres_besoins": [
+      "Approvisionnement cantine",
+      "Consommables et produits d’entretien",
+      "Organisation d’événements internes"
+    ],
+    "responsable_historique": "Islane",
+    "note": "Besoin et salaire net envisagé communiqués; 200 000 n'est pas le tarif de vente. Aucun CA prévisionnel chiffré sans prix validé."
+  },
+  "simulation": {
+    "tam_tarif_jour": 13200,
+    "tam_cout_jour_hors_achats": 12000,
+    "assurance_unitaire": 15300,
+    "assurance_note": "Répartition égale fictive de 413 100 FCFA sur 27 MAD; ni tarif ni liste d'assurés confirmés. Achat courant simulé indépendant de la facture historique.",
+    "epi_unitaire": 45000,
+    "epi_nombre": 3,
+    "visite_unitaire": 20000,
+    "visite_nombre": 3,
+    "caisse_initiale": 1000000,
+    "avances": [
+      50000,
+      75000,
+      100000,
+      150000
+    ],
+    "depense_justifiee": 90000,
+    "restitution": 10000,
+    "solde_caisse_attendu": 860000,
+    "solde_avance_attendu": 50000,
+    "objectif_commandes_mensuel": 8500000
+  },
+  "tam_pointage_novembre": {
+    "source": "Preparation_Paie_Tractafric_Novembre_2026_27_MAD_CORRIGE.xlsx, onglet Paie Novembre (27 lignes et synthèse)",
+    "jours_reference": 22,
+    "presence_totale": 551,
+    "absence_totale": 3,
+    "hs_totales": 237,
+    "net_cible_source": 5464039.59,
+    "net_cible_note": "Valeur de préparation de paie issue du classeur, non preuve de versement. Non importée dans le moteur paie. Le classeur contient également des divergences de libellés dans son onglet Pointage & HS; la table Paie Novembre corrigée sert ici de référence, non une validation définitive.",
+    "note": "27 lignes anonymisées, réordonnées; aucune identité réelle ni correspondance avec les mois antérieurs. Dates journalières, horaires, taux et ventilation HS simulés pour reproduire exactement les cumuls. Les trois présences partielles de 5, 5 et 16 jours sont reproduites sans les assimiler à des absences.",
+    "lignes": [
+      {
+        "mad": "TAM-MAD-001",
+        "presence": 22,
+        "absence": 0,
+        "hs": 50
+      },
+      {
+        "mad": "TAM-MAD-002",
+        "presence": 22,
+        "absence": 0,
+        "hs": 40
+      },
+      {
+        "mad": "TAM-MAD-003",
+        "presence": 22,
+        "absence": 0,
+        "hs": 17
+      },
+      {
+        "mad": "TAM-MAD-004",
+        "presence": 22,
+        "absence": 0,
+        "hs": 10
+      },
+      {
+        "mad": "TAM-MAD-005",
+        "presence": 22,
+        "absence": 0,
+        "hs": 10
+      },
+      {
+        "mad": "TAM-MAD-006",
+        "presence": 22,
+        "absence": 0,
+        "hs": 10
+      },
+      {
+        "mad": "TAM-MAD-007",
+        "presence": 22,
+        "absence": 0,
+        "hs": 10
+      },
+      {
+        "mad": "TAM-MAD-008",
+        "presence": 22,
+        "absence": 0,
+        "hs": 10
+      },
+      {
+        "mad": "TAM-MAD-009",
+        "presence": 22,
+        "absence": 0,
+        "hs": 10
+      },
+      {
+        "mad": "TAM-MAD-010",
+        "presence": 22,
+        "absence": 0,
+        "hs": 10
+      },
+      {
+        "mad": "TAM-MAD-011",
+        "presence": 22,
+        "absence": 0,
+        "hs": 10
+      },
+      {
+        "mad": "TAM-MAD-012",
+        "presence": 22,
+        "absence": 0,
+        "hs": 10
+      },
+      {
+        "mad": "TAM-MAD-013",
+        "presence": 22,
+        "absence": 0,
+        "hs": 5
+      },
+      {
+        "mad": "TAM-MAD-014",
+        "presence": 22,
+        "absence": 0,
+        "hs": 5
+      },
+      {
+        "mad": "TAM-MAD-015",
+        "presence": 22,
+        "absence": 0,
+        "hs": 0
+      },
+      {
+        "mad": "TAM-MAD-016",
+        "presence": 22,
+        "absence": 0,
+        "hs": 0
+      },
+      {
+        "mad": "TAM-MAD-017",
+        "presence": 22,
+        "absence": 0,
+        "hs": 0
+      },
+      {
+        "mad": "TAM-MAD-018",
+        "presence": 22,
+        "absence": 0,
+        "hs": 0
+      },
+      {
+        "mad": "TAM-MAD-019",
+        "presence": 22,
+        "absence": 0,
+        "hs": 0
+      },
+      {
+        "mad": "TAM-MAD-020",
+        "presence": 22,
+        "absence": 0,
+        "hs": 0
+      },
+      {
+        "mad": "TAM-MAD-021",
+        "presence": 22,
+        "absence": 0,
+        "hs": 0
+      },
+      {
+        "mad": "TAM-MAD-022",
+        "presence": 22,
+        "absence": 0,
+        "hs": 0
+      },
+      {
+        "mad": "TAM-MAD-023",
+        "presence": 22,
+        "absence": 0,
+        "hs": 0
+      },
+      {
+        "mad": "TAM-MAD-024",
+        "presence": 19,
+        "absence": 3,
+        "hs": 10
+      },
+      {
+        "mad": "TAM-MAD-025",
+        "presence": 16,
+        "absence": 0,
+        "hs": 10
+      },
+      {
+        "mad": "TAM-MAD-026",
+        "presence": 5,
+        "absence": 0,
+        "hs": 5
+      },
+      {
+        "mad": "TAM-MAD-027",
+        "presence": 5,
+        "absence": 0,
+        "hs": 5
+      }
+    ]
+  }
+}

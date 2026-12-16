@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- 1. Insertion du nouveau filtre juste avant le filtre "Individuals" -->
+    <record id="view_res_partner_filter_inherit_no_employees" model="ir.ui.view">
+        <field name="name">res.partner.select</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <!-- Ciblage précis grâce au 'name' de votre code de base -->
+            <xpath expr="//filter[@name='type_company']" position="after">
+                <filter string="Hors Employés" name="filter_no_employees" domain="['|', ('user_ids', '=', False), ('user_ids.share', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 2. Forcer l'activation du filtre au chargement de la page Contacts -->
+    <record id="contacts.action_contacts" model="ir.actions.act_window">
+        <field name="name">Contacts</field>
+        <field name="res_model">res.partner</field>
+        <field name="context">{'search_default_filter_no_employees': 1}</field>
+    </record>
+
+</odoo>

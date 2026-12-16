@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Add fields to company views -->
+        <record id="res_company_view_form_invoice_improvements" model="ir.ui.view">
+            <field name="name">res.company.form.invoice.improvements</field>
+            <field name="active" eval="False"/>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="Invoice Settings" name="invoice_settings">
+                        <group>
+                            <group string="Identifiers">
+                                <field name="nui" placeholder="e.g., 1234567A89"/>
+                                <field name="rccm" placeholder="e.g., RC/SDE/2021/A12345"/>
+                            </group>
+                            <group string="Contact Information">
+                                <field name="phone_reception"/>
+                                <field name="email_general"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

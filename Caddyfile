@@ -1,0 +1,4 @@
+{$ODOO_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy odoo:8069
+}

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_contract_form_korv_payroll" model="ir.ui.view">
+        <field name="name">hr.contract.form.korv.payroll</field>
+        <field name="model">hr.contract</field>
+        <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='information']" position="inside">
+                <group string="Primes et indemnités fixes (paie Cameroun)" name="korv_allowances">
+                    <field name="korv_allowance_ids" nolabel="1" colspan="2">
+                        <tree editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="amount"/>
+                            <field name="taxable"/>
+                            <field name="cnps"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </tree>
+                    </field>
+                </group>
+                <group string="Simulation mensuelle" name="korv_estimate">
+                    <field name="korv_cnps_number"/>
+                    <field name="korv_base_gross"/>
+                    <field name="korv_estimated_net"/>
+                    <field name="korv_estimated_cost"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

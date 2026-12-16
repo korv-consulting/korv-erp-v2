@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Extension de la vue Formulaire -->
+    <record id="custom_view_holidays_type_form" model="ir.ui.view">
+        <field name="name">hr.leave.type.form.inherit</field>
+        <field name="model">hr.leave.type</field>
+        <field name="inherit_id" ref="hr_holidays.edit_holiday_status_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <!-- <field name="slug" string="Slug"/>
+                <field name="active" string="Statut" widget="boolean_toggle"/> -->
+                <div class="row">
+                    <!-- Première colonne pour le champ Slug (largeur 50%) -->
+                    <div class="col-6 d-flex align-items-center mb-2">
+                        <label for="slug" class="fw-bold me-2" style="min-width: 100px;"/>
+                        <field name="slug" class="w-100"/>
+                    </div>
+                    
+                    <!-- Deuxième colonne pour le champ Actif (largeur 50%) -->
+                    <div class="col-6 d-flex align-items-center mb-2">
+                        <label for="active" class="fw-bold me-2" style="min-width: 100px;"/>
+                        <field name="active" widget="boolean_toggle"/>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Extension de la vue Liste (Tree) -->
+    <record id="custom_view_holidays_type_tree" model="ir.ui.view">
+        <field name="name">hr.leave.type.tree.inherit</field>
+        <field name="model">hr.leave.type</field>
+        <field name="inherit_id" ref="hr_holidays.view_holiday_status_normal_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="inside">
+                <field name="slug"/>
+                <field name="active" widget="boolean_toggle" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

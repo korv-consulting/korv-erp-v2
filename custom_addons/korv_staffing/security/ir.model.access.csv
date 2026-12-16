@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_korv_assignment_user,korv.assignment.user,model_korv_assignment,korv_base.group_korv_user,1,1,1,0
+access_korv_assignment_manager,korv.assignment.manager,model_korv_assignment,korv_base.group_korv_manager,1,1,1,1
+access_korv_timesheet_user,korv.timesheet.user,model_korv_timesheet,korv_base.group_korv_user,1,1,1,1
+access_korv_assignment_renew_user,korv.assignment.renew.user,model_korv_assignment_renew,korv_base.group_korv_user,1,1,1,1
+access_korv_timesheet_generate_user,korv.timesheet.generate.user,model_korv_timesheet_generate,korv_base.group_korv_user,1,1,1,1
+access_korv_assignment_finance,korv.assignment.finance,model_korv_assignment,account.group_account_invoice,1,0,0,0
+access_korv_timesheet_finance,korv.timesheet.finance,model_korv_timesheet,account.group_account_invoice,1,0,0,0
+access_korv_assignment_finance_read,korv.assignment.finance.read,model_korv_assignment,account.group_account_readonly,1,0,0,0
+access_korv_timesheet_finance_read,korv.timesheet.finance.read,model_korv_timesheet,account.group_account_readonly,1,0,0,0
+access_korv_assignment_employee,korv.assignment.employee,model_korv_assignment,base.group_user,0,0,0,0
+access_korv_timesheet_employee,korv.timesheet.employee,model_korv_timesheet,base.group_user,0,0,0,0
+access_korv_ops_sale_read,korv.ops.sale.read,sale.model_sale_order,korv_base.group_korv_user,1,0,0,0
+access_korv_ops_sale_line_read,korv.ops.sale.line.read,sale.model_sale_order_line,korv_base.group_korv_user,1,0,0,0

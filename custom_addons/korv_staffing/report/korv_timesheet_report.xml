@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_korv_timesheet" model="ir.actions.report">
+        <field name="name">Compte-rendu d'activité (CRA)</field>
+        <field name="model">korv.timesheet</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">korv_staffing.report_korv_timesheet</field>
+        <field name="report_file">korv_staffing.report_korv_timesheet</field>
+        <field name="print_report_name">'%s' % object.name</field>
+        <field name="binding_model_id" ref="model_korv_timesheet"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_korv_timesheet">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="mb-1">Compte-rendu d'activité</h2>
+                        <h4 class="text-muted mb-4" t-out="doc.period_label"/>
+                        <table class="table table-sm table-borderless mb-4">
+                            <tr><td class="fw-bold" style="width: 30%">Client</td><td t-out="doc.partner_id.display_name"/></tr>
+                            <tr><td class="fw-bold">Consultant</td><td t-out="doc.employee_id.name"/></tr>
+                            <tr><td class="fw-bold">Poste</td><td t-out="doc.assignment_id.job_title or ''"/></tr>
+                            <tr><td class="fw-bold">Mission</td><td>
+                                <span t-out="doc.assignment_id.name"/>
+                                <t t-if="doc.assignment_id.client_po_ref"> - BC <span t-out="doc.assignment_id.client_po_ref"/></t>
+                            </td></tr>
+                            <tr><td class="fw-bold">Période</td><td>
+                                du <span t-field="doc.period_start"/> au <span t-field="doc.period_end"/>
+                            </td></tr>
+                        </table>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr class="table-light">
+                                    <th>Élément</th>
+                                    <th class="text-end">Quantité</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Temps ouvré prévu (<span t-field="doc.billing_unit"/>)</td>
+                                    <td class="text-end" t-out="doc.expected_quantity"/>
+                                </tr>
+                                <tr>
+                                    <td>Absences (jours)</td>
+                                    <td class="text-end" t-out="doc.absence_days"/>
+                                </tr>
+                                <tr>
+                                    <td>Heures supplémentaires</td>
+                                    <td class="text-end" t-out="doc.overtime_hours"/>
+                                </tr>
+                                <tr class="fw-bold">
+                                    <td>Temps facturable (<span t-field="doc.billing_unit"/>)</td>
+                                    <td class="text-end" t-out="doc.quantity"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-if="doc.note" class="mt-3"><strong>Commentaire : </strong><span t-out="doc.note"/></p>
+                        <div class="row mt-5">
+                            <div class="col-6">
+                                <p class="fw-bold mb-5">Pour <span t-out="doc.company_id.name"/></p>
+                                <p>Nom, date et signature</p>
+                            </div>
+                            <div class="col-6">
+                                <p class="fw-bold mb-5">Pour le client : <span t-out="doc.partner_id.display_name"/></p>
+                                <p>Nom, date, signature et cachet</p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

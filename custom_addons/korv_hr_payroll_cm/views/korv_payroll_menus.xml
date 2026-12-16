@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_korv_payroll_root" name="Paie"
+              web_icon="korv_hr_payroll_cm,static/description/icon.png" sequence="76"/>
+    <menuitem id="menu_korv_my_payslips" name="Mes bulletins" parent="menu_korv_payroll_root"
+              action="action_korv_my_payslips" sequence="5"/>
+    <menuitem id="menu_korv_payslip" name="Bulletins" parent="menu_korv_payroll_root"
+              action="action_korv_payslip" sequence="10" groups="korv_base.group_korv_manager,hr.group_hr_manager"/>
+    <menuitem id="menu_korv_payslip_generate" name="Préparer la paie du mois" parent="menu_korv_payroll_root"
+              action="action_korv_payslip_generate" sequence="20" groups="korv_base.group_korv_manager,hr.group_hr_manager"/>
+    <menuitem id="menu_korv_payslip_report" name="Livre de paie" parent="menu_korv_payroll_root"
+              action="action_korv_payslip_report" sequence="30" groups="korv_base.group_korv_manager,hr.group_hr_manager"/>
+    <menuitem id="menu_korv_payroll_config" name="Configuration" parent="menu_korv_payroll_root"
+              sequence="90" groups="korv_base.group_korv_manager"/>
+    <menuitem id="menu_korv_payroll_bracket" name="Barèmes IRPP / RAV / TDL" parent="menu_korv_payroll_config"
+              action="action_korv_payroll_bracket" sequence="10"/>
+    <menuitem id="menu_korv_payroll_settings" name="Paramètres (société)" parent="menu_korv_payroll_config"
+              action="action_korv_payroll_settings" sequence="20"/>
+</odoo>

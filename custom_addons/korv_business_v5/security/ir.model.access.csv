@@ -1,0 +1,34 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_korv_cra_day_0,korv.cra.day korv_base.group_korv_user,model_korv_cra_day,korv_base.group_korv_user,1,1,1,1
+access_korv_cra_day_1,korv.cra.day account.group_account_invoice,model_korv_cra_day,account.group_account_invoice,1,0,0,0
+access_korv_cra_day_2,korv.cra.day account.group_account_readonly,model_korv_cra_day,account.group_account_readonly,1,0,0,0
+access_korv_cra_hs_3,korv.cra.hs korv_base.group_korv_user,model_korv_cra_hs,korv_base.group_korv_user,1,1,1,1
+access_korv_cra_hs_4,korv.cra.hs account.group_account_invoice,model_korv_cra_hs,account.group_account_invoice,1,0,0,0
+access_korv_cra_hs_5,korv.cra.hs account.group_account_readonly,model_korv_cra_hs,account.group_account_readonly,1,0,0,0
+access_korv_mission_advance_6,korv.mission.advance group_treasury_request,model_korv_mission_advance,group_treasury_request,1,1,1,1
+access_korv_mission_advance_7,korv.mission.advance group_treasury_approve,model_korv_mission_advance,group_treasury_approve,1,1,1,1
+access_korv_mission_advance_8,korv.mission.advance group_treasury_finance,model_korv_mission_advance,group_treasury_finance,1,1,1,1
+access_korv_advance_operation_9,korv.advance.operation group_treasury_request,model_korv_advance_operation,group_treasury_request,1,1,1,1
+access_korv_advance_operation_10,korv.advance.operation group_treasury_approve,model_korv_advance_operation,group_treasury_approve,1,1,1,1
+access_korv_advance_operation_11,korv.advance.operation group_treasury_finance,model_korv_advance_operation,group_treasury_finance,1,1,1,1
+access_korv_mad_requirement_12,korv.mad.requirement korv_base.group_korv_user,model_korv_mad_requirement,korv_base.group_korv_user,1,1,1,0
+access_korv_mad_requirement_13,korv.mad.requirement korv_base.group_korv_manager,model_korv_mad_requirement,korv_base.group_korv_manager,1,1,1,1
+access_korv_mad_requirement_14,korv.mad.requirement purchase.group_purchase_user,model_korv_mad_requirement,purchase.group_purchase_user,1,1,1,0
+access_korv_mad_requirement_15,korv.mad.requirement account.group_account_invoice,model_korv_mad_requirement,account.group_account_invoice,1,0,0,0
+access_korv_assignment_16,korv.assignment purchase.group_purchase_user,korv_staffing.model_korv_assignment,purchase.group_purchase_user,1,0,0,0
+access_korv_assignment_17,korv.assignment group_treasury_request,korv_staffing.model_korv_assignment,group_treasury_request,1,0,0,0
+access_korv_assignment_18,korv.assignment group_treasury_approve,korv_staffing.model_korv_assignment,group_treasury_approve,1,0,0,0
+access_korv_assignment_19,korv.assignment group_treasury_finance,korv_staffing.model_korv_assignment,group_treasury_finance,1,0,0,0
+access_korv_quick_document_20,korv.quick.document sales_team.group_sale_salesman,model_korv_quick_document,sales_team.group_sale_salesman,1,1,1,1
+access_korv_quick_document_21,korv.quick.document account.group_account_invoice,model_korv_quick_document,account.group_account_invoice,1,1,1,1
+access_korv_quick_document_line_22,korv.quick.document.line sales_team.group_sale_salesman,model_korv_quick_document_line,sales_team.group_sale_salesman,1,1,1,1
+access_korv_quick_document_line_23,korv.quick.document.line account.group_account_invoice,model_korv_quick_document_line,account.group_account_invoice,1,1,1,1
+access_korv_treasury_snapshot_24,korv.treasury.snapshot group_treasury_finance,model_korv_treasury_snapshot,group_treasury_finance,1,1,1,1
+access_korv_treasury_cash_line_25,korv.treasury.cash.line group_treasury_finance,model_korv_treasury_cash_line,group_treasury_finance,1,1,1,1
+access_korv_treasury_client_line_26,korv.treasury.client.line group_treasury_finance,model_korv_treasury_client_line,group_treasury_finance,1,1,1,1
+access_korv_cra_export_27,korv.cra.export korv_base.group_korv_user,model_korv_cra_export,korv_base.group_korv_user,1,1,1,1
+access_korv_cra_export_28,korv.cra.export account.group_account_invoice,model_korv_cra_export,account.group_account_invoice,1,1,1,1
+access_korv_cra_export_29,korv.cra.export account.group_account_readonly,model_korv_cra_export,account.group_account_readonly,1,1,1,1
+access_korv_mad_collective_purchase,korv.mad.collective.purchase,model_korv_mad_collective_purchase,purchase.group_purchase_user,1,1,1,1
+access_cra_purchase_finance,korv.cra.purchase.cost finance,model_korv_cra_purchase_cost,group_treasury_finance,1,0,1,1
+access_cra_purchase_ops_manager,korv.cra.purchase.cost ops manager,model_korv_cra_purchase_cost,korv_base.group_korv_manager,1,0,0,0

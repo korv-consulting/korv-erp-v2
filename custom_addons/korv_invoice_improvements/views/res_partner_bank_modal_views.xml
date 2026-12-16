@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_bank_modal_form_inherit" model="ir.ui.view">
+        <field name="name">account.setup.bank.manual.config.form.inherit</field>
+        <field name="model">account.setup.bank.manual.config</field>
+        <field name="inherit_id" ref="account.setup_bank_account_wizard"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='acc_number']" position="after">
+                <field name="bank_branch_code" placeholder="ex: 1000"/>
+                <field name="rib_key" placeholder="ex: 10"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

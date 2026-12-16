@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+  <!-- 1. Suppression du bloc d'adresse de l'entreprise dans l'en-tête natif -->
+  <template id="external_layout_standard_remove_company_address" inherit_id="web.external_layout_standard">
+    
+    <!-- Ciblage précis par le nom de l'élément div -->
+    <xpath expr="//div[@class='row'][.//div[@name='company_address']]" position="replace"/>
+
+    <!-- <xpath expr="//div[@name='company_address']" position="replace">
+      <div class="col-6" name="company_address"/>
+    </xpath> -->
+
+    <!-- Optionnel : Si l'adresse s'affiche via web.address_layout sous l'en-tête -->
+    <!-- <xpath expr="//t[@t-call='web.address_layout']" position="replace"/> -->
+
+    <xpath expr="//t[@t-call='web.address_layout']/parent::div" position="replace"/>
+
+    <xpath expr="//div[span[hasclass('page')]]" position="replace">
+      <div t-if="report_type == 'pdf'" class="text-muted page-container-check">
+        <span>Page: <span class="page"/> / <span class="topage"/></span>
+        
+        <script>
+            (function() {
+                var vars = {};
+                var x = document.location.search.substring(1).split('&amp;');
+                for (var i in x) {
+                    var z = x[i].split('=', 2);
+                    vars[z[0]] = decodeURIComponent(z[1]);
+                }
+                if (vars['topage'] &lt;= 1) {
+                    var elems = document.getElementsByClassName('page-container-check');
+                    for (var j = 0; j &lt; elems.length; j++) {
+                        elems[j].style.visibility = 'hidden';
+                    }
+                }
+            })();
+        </script>
+      </div>
+    </xpath>
+
+  </template>
+
+<record id="external_layout_standard_remove_company_address" model="ir.ui.view"><field name="active" eval="False"/></record>
+</odoo>

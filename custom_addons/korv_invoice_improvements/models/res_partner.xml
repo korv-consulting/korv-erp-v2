@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Add fields to partner views -->
+        <record id="res_partner_view_form_invoice_improvements" model="ir.ui.view">
+            <field name="name">res.partner.form.invoice.improvements</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="active" eval="False"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='vat']" position="after">
+                    <field name="nui"/>
+                    <field name="rccm"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_korv_payslip_employee,korv.payslip.employee,model_korv_payslip,base.group_user,1,0,0,0
+access_korv_payslip_manager,korv.payslip.manager,model_korv_payslip,korv_base.group_korv_manager,1,1,1,1
+access_korv_payslip_hr,korv.payslip.hr,model_korv_payslip,hr.group_hr_manager,1,1,1,1
+access_korv_payslip_input_employee,korv.payslip.input.employee,model_korv_payslip_input,base.group_user,1,0,0,0
+access_korv_payslip_input_manager,korv.payslip.input.manager,model_korv_payslip_input,korv_base.group_korv_manager,1,1,1,1
+access_korv_payslip_input_hr,korv.payslip.input.hr,model_korv_payslip_input,hr.group_hr_manager,1,1,1,1
+access_korv_payslip_line_employee,korv.payslip.line.employee,model_korv_payslip_line,base.group_user,1,0,0,0
+access_korv_payslip_line_manager,korv.payslip.line.manager,model_korv_payslip_line,korv_base.group_korv_manager,1,1,1,1
+access_korv_payslip_line_hr,korv.payslip.line.hr,model_korv_payslip_line,hr.group_hr_manager,1,1,1,1
+access_korv_payroll_bracket_user,korv.payroll.bracket.user,model_korv_payroll_bracket,base.group_user,1,0,0,0
+access_korv_payroll_bracket_manager,korv.payroll.bracket.manager,model_korv_payroll_bracket,korv_base.group_korv_manager,1,1,1,1
+access_korv_contract_allowance_hr,korv.contract.allowance.hr,model_korv_contract_allowance,hr_contract.group_hr_contract_manager,1,1,1,1
+access_korv_contract_allowance_manager,korv.contract.allowance.manager,model_korv_contract_allowance,korv_base.group_korv_manager,1,1,1,1
+access_korv_payslip_generate_manager,korv.payslip.generate.manager,model_korv_payslip_generate,korv_base.group_korv_manager,1,1,1,1
+access_korv_payslip_generate_hr,korv.payslip.generate.hr,model_korv_payslip_generate,hr.group_hr_manager,1,1,1,1

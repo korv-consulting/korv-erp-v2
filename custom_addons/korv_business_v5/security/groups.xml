@@ -1,0 +1,9 @@
+<odoo>
+  <record id="category_treasury" model="ir.module.category"><field name="name">KORV — Avances et trésorerie</field><field name="sequence">6</field></record>
+  <record id="group_treasury_request" model="res.groups"><field name="name">Demandeur d’avances</field><field name="category_id" ref="category_treasury"/><field name="implied_ids" eval="[(4,ref('base.group_user'))]"/></record>
+  <record id="group_treasury_approve" model="res.groups"><field name="name">Approbateur d’avances</field><field name="category_id" ref="category_treasury"/><field name="implied_ids" eval="[(4,ref('group_treasury_request'))]"/></record>
+  <record id="group_treasury_finance" model="res.groups"><field name="name">Finance / caisse KORV</field><field name="category_id" ref="category_treasury"/><field name="implied_ids" eval="[(4,ref('group_treasury_request')),(4,ref('account.group_account_user'))]"/><field name="comment">Peut comptabiliser les mouvements. Affecter à la finance uniquement.</field></record>
+  <record id="korv_pilotage.role_ops" model="res.groups"><field name="implied_ids" eval="[(4,ref('group_treasury_request'))]"/></record>
+  <record id="korv_pilotage.role_ops_manager" model="res.groups"><field name="implied_ids" eval="[(4,ref('group_treasury_approve'))]"/></record>
+  <record id="korv_pilotage.role_finance" model="res.groups"><field name="implied_ids" eval="[(4,ref('group_treasury_finance'))]"/></record>
+</odoo>

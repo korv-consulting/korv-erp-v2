@@ -1,0 +1,135 @@
+<odoo>
+  <!-- Independent views avoid the long existing form; native form remains accessible. -->
+  <record id="view_lead_tree" model="ir.ui.view">
+    <field name="name">korv.crm.lead.tree</field><field name="model">crm.lead</field><field name="priority">90</field>
+    <field name="arch" type="xml">
+      <tree string="Opportunités KORV" decoration-danger="korv_followup_status == 'late'" decoration-warning="korv_followup_status == 'missing'" decoration-success="korv_followup_status == 'closed' and active">
+        <field name="active" column_invisible="1"/><field name="company_currency" column_invisible="1"/>
+        <field name="name"/><field name="partner_id"/><field name="korv_service"/><field name="user_id" widget="many2one_avatar_user"/><field name="stage_id"/>
+        <field name="expected_revenue" widget="monetary" options="{'currency_field':'company_currency'}"/><field name="probability" optional="show"/><field name="korv_weighted" widget="monetary" options="{'currency_field':'company_currency'}" optional="show"/>
+        <field name="activity_summary"/><field name="activity_date_deadline"/><field name="next_action" optional="hide"/><field name="next_action_date" optional="hide"/><field name="korv_followup_status" widget="badge"/><field name="date_deadline" optional="show"/><field name="activity_ids" widget="list_activity" optional="show"/><field name="company_id" groups="base.group_multi_company" optional="hide"/>
+      </tree>
+    </field>
+  </record>
+  <record id="view_lead_form" model="ir.ui.view">
+    <field name="name">korv.crm.lead.form</field><field name="model">crm.lead</field><field name="priority">90</field>
+    <field name="arch" type="xml">
+      <form string="Opportunité KORV" class="o_korv_form">
+        <header>
+          <button name="action_sale_quotations_new" type="object" string="Créer un devis" class="oe_highlight" groups="sales_team.group_sale_salesman" invisible="not active"/>
+          <button name="action_korv_schedule" type="object" string="Planifier la relance" invisible="not active or korv_followup_status == 'closed'"/>
+          <button name="action_set_won_rainbowman" type="object" string="Gagnée" invisible="not active or korv_followup_status == 'closed'"/>
+          <button name="%(crm.crm_lead_lost_action)d" type="action" string="Perdue" invisible="not active or korv_followup_status == 'closed'"/>
+          <button name="action_korv_native" type="object" string="Fiche détaillée"/>
+          <field name="stage_id" widget="statusbar" options="{'clickable': True}"/>
+        </header>
+        <sheet>
+          <field name="active" invisible="1"/><field name="type" invisible="1"/><field name="company_currency" invisible="1"/>
+          <div class="oe_button_box" name="button_box" groups="sales_team.group_sale_salesman">
+            <button type="object" name="action_view_sale_quotation" class="oe_stat_button" icon="fa-pencil-square-o"><field name="quotation_count" widget="statinfo" string="Devis"/></button>
+            <button type="object" name="action_view_sale_order" class="oe_stat_button" icon="fa-shopping-cart"><field name="sale_order_count" widget="statinfo" string="Commandes"/></button>
+          </div>
+          <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="Ex. Recrutement de 20 collaborateurs"/></h1></div>       
+        <group>
+          <group string="Client et responsabilité">
+              <field name="partner_id"/>
+              <field name="partner_name" invisible="partner_id"/>
+              <field name="contact_name"/>
+              <field name="email_from"/>
+              <field name="phone"/>
+              <field name="korv_service"/>
+              <field name="user_id"/>
+              <field name="team_id"/>
+              <field name="company_id"
+                    invisible="1"
+                    groups="!base.group_multi_company"/>
+              <field name="company_id"
+                    groups="base.group_multi_company"/>
+          </group>
+          <group string="Potentiel commercial"><field name="expected_revenue" widget="monetary" options="{'currency_field':'company_currency'}"/><field name="probability"/><field name="korv_weighted" widget="monetary" options="{'currency_field':'company_currency'}"/><field name="date_deadline"/><field name="priority" widget="priority"/><field name="korv_followup_status" widget="badge"/></group></group>
+          <group string="Planifier une activité (saisie temporaire)"><field name="next_action" placeholder="Ex. Envoyer la proposition"/><field name="next_action_date"/><field name="activity_date_deadline" readonly="1"/><field name="activity_summary" readonly="1"/></group>
+          <notebook><page string="Besoin client"><field name="description" placeholder="Contexte, besoin, décideurs, prochaines étapes…"/></page><page string="Qualification"><group><field name="budget_available"/><field name="estimated_budget"/><field name="authority_level"/><field name="decision_criteria"/><field name="identified_risks"/><field name="desired_start_date"/></group></page></notebook>
+        </sheet>
+        <div class="oe_chatter"><field name="message_follower_ids"/><field name="activity_ids"/><field name="message_ids"/></div>
+      </form>
+    </field>
+  </record>
+  <record id="view_lead_kanban" model="ir.ui.view">
+    <field name="name">korv.crm.lead.kanban</field><field name="model">crm.lead</field><field name="priority">90</field>
+    <field name="arch" type="xml">
+      <kanban default_group_by="stage_id" quick_create="false" class="o_kanban_small_column" records_draggable="true">
+        <field name="name"/><field name="partner_id"/><field name="user_id"/><field name="stage_id"/><field name="expected_revenue"/><field name="company_currency"/><field name="korv_service"/><field name="activity_summary"/><field name="activity_date_deadline"/><field name="next_action" optional="hide"/><field name="next_action_date" optional="hide"/><field name="korv_followup_status"/><field name="activity_ids"/><field name="activity_summary"/><field name="activity_date_deadline"/>
+        <templates><t t-name="kanban-box"><div class="oe_kanban_global_click o_korv_kanban"><strong class="o_kanban_record_title"><field name="name"/></strong><div class="text-muted"><field name="partner_id"/></div><div><field name="korv_service"/></div><h5 class="mt-2 mb-2"><field name="expected_revenue" widget="monetary" options="{'currency_field':'company_currency'}"/></h5><div><field name="activity_summary"/></div><div><field name="activity_date_deadline"/></div><div t-att-class="record.korv_followup_status.raw_value === 'late' ? 'text-danger' : 'text-muted'"><field name="korv_followup_status"/></div><div class="o_kanban_record_bottom mt-2"><div class="oe_kanban_bottom_left"><field name="activity_ids" widget="kanban_activity"/></div><div class="oe_kanban_bottom_right"><field name="user_id" widget="many2one_avatar_user"/></div></div></div></t></templates>
+      </kanban>
+    </field>
+  </record>
+  <record id="view_lead_search" model="ir.ui.view">
+    <field name="name">korv.crm.lead.search</field><field name="model">crm.lead</field><field name="priority">90</field>
+    <field name="arch" type="xml"><search><field name="name"/><field name="partner_id"/><field name="user_id"/><field name="korv_service"/>
+      <filter name="mine" string="Mes opportunités" domain="[('user_id','=',uid)]"/>
+      <filter name="opened" string="Ouvertes" domain="[('active','=',True),('stage_id.is_won','=',False)]"/>
+      <filter name="late" string="Relances échues" domain="[('active','=',True),('stage_id.is_won','=',False),'|',('next_action_date','&lt;',context_today().strftime('%Y-%m-%d')),('activity_date_deadline','&lt;',context_today().strftime('%Y-%m-%d'))]"/>
+      <filter name="missing" string="Sans prochaine action" domain="[('active','=',True),('stage_id.is_won','=',False),('next_action_date','=',False),('activity_date_deadline','=',False)]"/>
+      <separator/><filter name="won" string="Gagnées" domain="[('stage_id.is_won','=',True),('active','=',True)]"/><filter name="lost" string="Archivées / perdues" domain="[('active','=',False)]"/>
+      <group expand="0" string="Regrouper"><filter name="by_service" string="Service" context="{'group_by':'korv_service'}"/><filter name="by_user" string="Commercial" context="{'group_by':'user_id'}"/><filter name="by_stage" string="Étape" context="{'group_by':'stage_id'}"/><filter name="by_company" string="Société" context="{'group_by':'company_id'}"/></group></search></field>
+  </record>
+  <record id="action_leads" model="ir.actions.act_window"><field name="name">Pipeline commercial</field><field name="res_model">crm.lead</field><field name="view_mode">kanban,tree,form,pivot,graph</field><field name="domain">[('type','=','opportunity')]</field><field name="context">{'default_type':'opportunity','active_test':False,'search_default_opened':1}</field><field name="search_view_id" ref="view_lead_search"/></record>
+  <record id="action_leads_kanban" model="ir.actions.act_window.view"><field name="sequence">1</field><field name="view_mode">kanban</field><field name="view_id" ref="view_lead_kanban"/><field name="act_window_id" ref="action_leads"/></record>
+  <record id="action_leads_tree" model="ir.actions.act_window.view"><field name="sequence">2</field><field name="view_mode">tree</field><field name="view_id" ref="view_lead_tree"/><field name="act_window_id" ref="action_leads"/></record>
+  <record id="action_leads_form" model="ir.actions.act_window.view"><field name="sequence">3</field><field name="view_mode">form</field><field name="view_id" ref="view_lead_form"/><field name="act_window_id" ref="action_leads"/></record>
+  <record id="view_order_extension" model="ir.ui.view"><field name="name">korv.sale.order.form</field><field name="model">sale.order</field><field name="inherit_id" ref="sale.view_order_form"/><field name="priority">80</field><field name="arch" type="xml"><xpath expr="//sheet/notebook" position="inside"><page string="Pilotage KORV" name="korv_pilotage"><group><field name="korv_service"/><field name="korv_cost_confirmed" groups="sales_team.group_sale_manager"/><field name="korv_direct_cost" groups="sales_team.group_sale_manager"/><field name="korv_margin" groups="sales_team.group_sale_manager" invisible="not korv_cost_confirmed"/><field name="korv_margin_rate" groups="sales_team.group_sale_manager" invisible="not korv_cost_confirmed"/></group><p class="text-muted">Marge estimée : commande HT moins coûts directs saisis. Ne remplace pas le résultat comptable.</p></page></xpath></field></record>
+  <record id="view_invoice_extension" model="ir.ui.view"><field name="name">korv.account.move.form</field><field name="model">account.move</field><field name="inherit_id" ref="account.view_move_form"/><field name="priority">80</field><field name="arch" type="xml"><xpath expr="//sheet/notebook" position="inside"><page name="korv_collection" string="Recouvrement KORV" invisible="move_type != 'out_invoice'"><group><field name="korv_collection_owner" domain="[('share','=',False)]"/><field name="korv_promise_date"/><field name="korv_collection_note"/></group><button type="object" name="action_korv_collection" string="Créer une relance interne" class="oe_highlight" invisible="state != 'posted' or amount_residual &lt;= 0"/><p class="text-muted">Aucun email n’est envoyé automatiquement au client.</p></page></xpath></field></record>
+  <record id="view_invoice_collection_tree" model="ir.ui.view"><field name="name">korv.account.move.collection.tree</field><field name="model">account.move</field><field name="priority">90</field><field name="arch" type="xml"><tree string="Recouvrement" create="false" decoration-danger="invoice_date_due and invoice_date_due &lt; current_date"><field name="name"/><field name="partner_id"/><field name="invoice_date"/><field name="invoice_date_due"/><field name="currency_id" column_invisible="1"/><field name="amount_total"/><field name="amount_residual"/><field name="korv_collection_owner"/><field name="korv_promise_date"/><field name="payment_state" widget="badge"/><field name="activity_ids" widget="list_activity"/><field name="company_id" groups="base.group_multi_company"/></tree></field></record>
+  <record id="action_collection" model="ir.actions.act_window"><field name="name">Recouvrement clients</field><field name="res_model">account.move</field><field name="view_mode">tree,form</field><field name="view_id" ref="view_invoice_collection_tree"/><field name="domain">[('move_type','=','out_invoice'),('state','=','posted'),('amount_residual','&gt;',0)]</field><field name="context">{'default_move_type':'out_invoice'}</field></record>
+  <record id="view_monthly_tree" model="ir.ui.view"><field name="name">korv.monthly.service.tree</field><field name="model">korv.monthly.service</field><field name="arch" type="xml"><tree create="false" edit="false" delete="false" decoration-danger="margin &lt; 0" decoration-success="state == 'validated'"><field name="name"/><field name="period"/><field name="partner_id"/><field name="service"/><field name="headcount"/><field name="hours" optional="show"/><field name="overtime" optional="show"/><field name="currency_id" column_invisible="1"/><field name="revenue"/><field name="margin"/><field name="margin_rate"/><field name="state" widget="badge"/><field name="company_id" groups="base.group_multi_company"/></tree></field></record>
+  <record id="view_monthly_form" model="ir.ui.view"><field name="name">korv.monthly.service.form</field><field name="model">korv.monthly.service</field><field name="arch" type="xml"><form create="false" edit="false" delete="false"><header><field name="state" widget="statusbar"/></header><sheet><div class="oe_title"><h1><field name="name"/></h1></div><group><group string="Contrat et période"><field name="company_id" readonly="state == 'validated'"/><field name="order_id" readonly="state == 'validated'"/><field name="partner_id"/><field name="commercial_partner_id" invisible="1"/><field name="period" readonly="state == 'validated'"/><field name="service"/></group><group string="Activité"><field name="headcount" readonly="state == 'validated'"/><field name="hours" readonly="state == 'validated'"/><field name="overtime" readonly="state == 'validated'"/><field name="currency_id"/></group></group><group><group string="Montants HT / coûts directs"><field name="revenue" readonly="state == 'validated'"/><field name="salary_cost" readonly="state == 'validated'"/><field name="insurance_cost" readonly="state == 'validated'"/><field name="other_cost" readonly="state == 'validated'"/></group><group string="Rentabilité"><field name="margin"/><field name="margin_rate"/></group></group><group string="Factures et commentaires"><field name="invoice_ids" widget="many2many_tags" options="{'no_create':True}" readonly="state == 'validated'" groups="account.group_account_invoice,account.group_account_readonly"/><field name="note" readonly="state == 'validated'"/></group><p class="text-muted">Les montants sont saisis en devise société. La fiche ne crée ni facture ni bulletin de paie ; utilisez la commande Odoo puis liez les factures avant validation.</p></sheet><div class="oe_chatter"><field name="message_follower_ids"/><field name="activity_ids"/><field name="message_ids"/></div></form></field></record>
+  <record id="view_monthly_pivot" model="ir.ui.view"><field name="name">korv.monthly.service.pivot</field><field name="model">korv.monthly.service</field><field name="arch" type="xml"><pivot string="Rentabilité des prestations"><field name="company_id" type="row"/><field name="service" type="row"/><field name="period" interval="month" type="col"/><field name="revenue" type="measure"/><field name="margin" type="measure"/></pivot></field></record>
+  <record id="action_monthly" model="ir.actions.act_window"><field name="name">Suivi mensuel des prestations</field><field name="res_model">korv.monthly.service</field><field name="view_mode">tree,form</field></record>
+  <record id="view_dashboard" model="ir.ui.view"><field name="name">korv.dashboard.form</field><field name="model">korv.dashboard</field><field name="arch" type="xml">
+    <form string="Cockpit KORV" create="false" delete="false" class="o_korv_dashboard"><sheet>
+      <div class="o_korv_hero"><h1>KORV Business</h1><p>Pilotage commercial, financier et opérationnel</p></div>
+      <group><group><field name="company_id" options="{'no_create':True}"/><field name="currency_id" readonly="1"/></group><group><field name="date_from"/><field name="date_to"/></group></group>
+      <button name="action_refresh" type="object" class="oe_highlight mb-3" string="Actualiser le cockpit"/>
+      <div groups="sales_team.group_sale_salesman" class="o_korv_section"><h3>Commercial · situation actuelle</h3><div class="o_korv_tiles">
+        <div class="o_korv_tile"><span>Opportunités ouvertes</span><field name="lead_count" nolabel="1"/><button name="open_pipeline" type="object" class="btn-link" string="Voir le pipeline"/></div>
+        <div class="o_korv_tile"><span>Pipeline brut</span><field name="pipeline" nolabel="1"/><button name="open_pipeline" type="object" class="btn-link" string="Détail"/></div>
+        <div class="o_korv_tile"><span>Pipeline pondéré</span><field name="weighted" nolabel="1"/><button name="open_pipeline" type="object" class="btn-link" string="Détail"/></div>
+        <div class="o_korv_tile o_korv_alert"><span>Relances échues</span><field name="late_leads" nolabel="1"/><button name="open_late" type="object" class="btn-link" string="Traiter"/></div>
+        <div class="o_korv_tile"><span>Actions à planifier</span><field name="missing_leads" nolabel="1"/><button name="open_missing" type="object" class="btn-link" string="Planifier"/></div>
+        <div class="o_korv_tile"><span>Devis ouverts</span><field name="quote_count" nolabel="1"/><button name="open_quotes" type="object" class="btn-link" string="Voir les devis"/></div>
+        <div class="o_korv_tile"><span>Commandes à facturer</span><field name="to_invoice" nolabel="1"/><button name="open_to_invoice" type="object" class="btn-link" string="Facturer"/></div>
+        <div class="o_korv_tile"><span>Contrats à échéance (30 j)</span><field name="expiring" nolabel="1"/><button name="open_expiring" type="object" class="btn-link" string="Renouveler"/></div>
+      </div><h3>Performance sur la période</h3><div class="o_korv_tiles">
+        <div class="o_korv_tile"><span>Gagnées</span><field name="won_count" nolabel="1"/><button name="open_won" type="object" class="btn-link" string="Détail"/></div>
+        <div class="o_korv_tile"><span>Perdues</span><field name="lost_count" nolabel="1"/><button name="open_lost" type="object" class="btn-link" string="Détail"/></div>
+        <div class="o_korv_tile"><span>Taux de gain (%)</span><field name="conversion" nolabel="1"/></div>
+        <div class="o_korv_tile"><span>Commandes confirmées HT</span><field name="orders_amount" nolabel="1"/><button name="open_orders" type="object" class="btn-link" string="Détail"/></div>
+      </div></div>
+      <div groups="account.group_account_invoice,account.group_account_readonly" class="o_korv_section"><h3>Finance</h3><div class="o_korv_tiles">
+        <div class="o_korv_tile"><span>Facturé net HT (période)</span><field name="invoiced" nolabel="1"/><button name="open_invoiced" type="object" class="btn-link" string="Détail"/></div>
+        <div class="o_korv_tile"><span>Créances actuelles TTC</span><field name="receivable" nolabel="1"/><button name="open_receivable" type="object" class="btn-link" string="Détail"/></div>
+        <div class="o_korv_tile o_korv_alert"><span>Créances échues TTC</span><field name="overdue" nolabel="1"/><button name="open_overdue" type="object" class="btn-link" string="Relancer"/></div>
+        <div class="o_korv_tile"><span>Factures échues</span><field name="overdue_count" nolabel="1"/><button name="open_overdue" type="object" class="btn-link" string="Détail"/></div>
+      </div></div>
+      <div groups="korv_pilotage.group_pilotage_user" class="o_korv_section"><h3>Prestations · mois inclus dans la période</h3><div class="o_korv_tiles">
+        <div class="o_korv_tile"><span>Prestations validées HT</span><field name="operational_revenue" nolabel="1"/><button name="open_monthly" type="object" class="btn-link" string="Détail"/></div>
+        <div class="o_korv_tile"><span>Marge opérationnelle</span><field name="operational_margin" nolabel="1"/><button name="open_monthly" type="object" class="btn-link" string="Détail"/></div>
+        <div class="o_korv_tile"><span>Fiches à valider</span><field name="monthly_count" nolabel="1"/><button name="open_monthly_draft" type="object" class="btn-link" string="Traiter"/></div>
+      </div></div>
+      <p class="text-muted mt-3">Indicateurs limités aux sociétés et enregistrements autorisés par vos droits Odoo. Devise de la société sélectionnée ; les créances représentent les factures ouvertes, pas les soldes bancaires.</p>
+    </sheet></form>
+  </field></record>
+  <record id="action_dashboard" model="ir.actions.server"><field name="name">Cockpit KORV</field><field name="model_id" ref="model_korv_dashboard"/><field name="state">code</field><field name="code">action = model.create({}).action_refresh()</field></record>
+  <menuitem id="menu_root" name="KORV Business" sequence="1" action="action_dashboard" groups="base.group_user"/>
+  <menuitem id="menu_dashboard" name="Cockpit" parent="menu_root" action="action_dashboard" sequence="1"/>
+  <menuitem id="menu_sales" name="Commercial" parent="menu_root" sequence="10" groups="sales_team.group_sale_salesman"/>
+  <record id="action_customers" model="ir.actions.act_window"><field name="name">Clients et prospects</field><field name="res_model">res.partner</field><field name="view_mode">kanban,tree,form</field><field name="context">{'default_is_company': True}</field><field name="domain">[('parent_id','=',False)]</field></record>
+  <menuitem id="menu_customers" name="Clients et prospects" parent="menu_sales" action="action_customers" sequence="0"/>
+  <menuitem id="menu_leads" name="Pipeline" parent="menu_sales" action="action_leads" sequence="1"/>
+  <menuitem id="menu_quotes" name="Devis" parent="menu_sales" action="sale.action_quotations" sequence="2"/>
+  <menuitem id="menu_orders" name="Commandes et contrats" parent="menu_sales" action="sale.action_orders" sequence="3"/>
+  <menuitem id="menu_finance" name="Finance" parent="menu_root" sequence="20" groups="account.group_account_invoice,account.group_account_readonly"/>
+  <menuitem id="menu_invoices" name="Factures clients" parent="menu_finance" action="account.action_move_out_invoice_type" sequence="1"/>
+  <menuitem id="menu_collection" name="Recouvrement" parent="menu_finance" action="action_collection" sequence="2"/>
+  <menuitem id="menu_monthly" name="Prestations mensuelles" parent="menu_root" action="action_monthly" sequence="30" groups="korv_pilotage.group_pilotage_user"/>
+</odoo>

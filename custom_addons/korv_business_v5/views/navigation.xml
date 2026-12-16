@@ -1,0 +1,144 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="action_quotes" model="ir.actions.act_window">
+    <field name="name">Devis</field>
+    <field name="res_model">sale.order</field>
+    <field name="view_mode">tree,form,kanban,pivot,graph</field>
+    <field name="domain">[('state','in',['draft','sent'])]</field>
+  </record>
+  <record id="action_orders" model="ir.actions.act_window">
+    <field name="name">Commandes et contrats</field>
+    <field name="res_model">sale.order</field>
+    <field name="view_mode">tree,form,kanban,pivot,graph</field>
+    <field name="domain">[('state','=','sale')]</field>
+  </record>
+  <record id="action_training" model="ir.actions.act_window">
+    <field name="name">Formation — prestations et devis</field>
+    <field name="res_model">sale.order</field>
+    <field name="view_mode">tree,form,kanban,pivot,graph</field>
+    <field name="domain">[('korv_service','=','training')]</field>
+    <field name="context">{'default_korv_service':'training'}</field>
+  </record>
+  <record id="action_applicants" model="ir.actions.act_window">
+    <field name="name">Candidatures</field>
+    <field name="res_model">hr.applicant</field>
+    <field name="view_mode">kanban,tree,form</field>
+  </record>
+  <record id="action_employees" model="ir.actions.act_window">
+    <field name="name">Collaborateurs</field>
+    <field name="res_model">hr.employee</field>
+    <field name="view_mode">kanban,tree,form</field>
+  </record>
+  <record id="action_contracts" model="ir.actions.act_window">
+    <field name="name">Contrats de travail</field>
+    <field name="res_model">hr.contract</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+  <record id="action_leaves" model="ir.actions.act_window">
+    <field name="name">Congés et absences</field>
+    <field name="res_model">hr.leave</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+  <record id="action_projects" model="ir.actions.act_window">
+    <field name="name">Projets IT</field>
+    <field name="res_model">project.project</field>
+    <field name="view_mode">kanban,tree,form</field>
+  </record>
+  <record id="action_tasks" model="ir.actions.act_window">
+    <field name="name">Tâches et livrables</field>
+    <field name="res_model">project.task</field>
+    <field name="view_mode">kanban,tree,form</field>
+  </record>
+  <record id="action_purchase" model="ir.actions.act_window">
+    <field name="name">Achats fournisseurs</field>
+    <field name="res_model">purchase.order</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+  <record id="action_expenses" model="ir.actions.act_window">
+    <field name="name">Notes de frais</field>
+    <field name="res_model">hr.expense</field>
+    <field name="view_mode">tree,form,kanban</field>
+  </record>
+  <record id="action_expense_reports" model="ir.actions.act_window">
+    <field name="name">Rapports de frais</field>
+    <field name="res_model">hr.expense.sheet</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+  <record id="action_service_catalog" model="ir.actions.act_window">
+    <field name="name">Catalogue prestations</field>
+    <field name="res_model">product.template</field>
+    <field name="view_mode">tree,kanban,form</field>
+    <field name="domain">[('sale_ok','=',True),('detailed_type','=','service')]</field>
+    <field name="context">{'default_detailed_type':'service','default_sale_ok':True}</field>
+  </record>
+  <record id="korv_pilotage.menu_dashboard" model="ir.ui.menu">
+    <field name="name">Direction / Cockpit</field>
+    <field name="sequence">1</field>
+  </record>
+  <record id="korv_pilotage.menu_sales" model="ir.ui.menu">
+    <field name="name">Commercial</field>
+    <field name="sequence">10</field>
+  </record>
+  <record id="korv_pilotage.menu_quotes" model="ir.ui.menu">
+    <field name="action" eval="'ir.actions.act_window,%d' % ref('action_quotes')"/>
+  </record>
+  <record id="korv_pilotage.menu_orders" model="ir.ui.menu">
+    <field name="action" eval="'ir.actions.act_window,%d' % ref('action_orders')"/>
+  </record>
+  <menuitem id="menu_fast_document" name="Créer un document rapide" parent="korv_pilotage.menu_sales" sequence="0" action="action_quick_document" groups="sales_team.group_sale_salesman"/>
+  <menuitem id="menu_contact_people" name="Contacts professionnels" parent="korv_pilotage.menu_sales" sequence="5" action="action_portfolio_contacts" groups="sales_team.group_sale_salesman"/>
+  <menuitem id="menu_qualify" name="Entreprises à qualifier" parent="korv_pilotage.menu_sales" sequence="6" action="action_company_qualification" groups="sales_team.group_sale_salesman"/>
+  <menuitem id="menu_catalog" name="Catalogue des prestations" parent="korv_pilotage.menu_sales" sequence="9" action="action_service_catalog" groups="sales_team.group_sale_salesman"/>
+  <record id="korv_staffing.menu_korv_staffing_root" model="ir.ui.menu">
+    <field name="name">MAD &amp; Intérim</field>
+    <field name="sequence">20</field>
+  </record>
+  <menuitem id="menu_days" name="Pointage journalier" parent="korv_staffing.menu_korv_staffing_root" sequence="11" action="action_days" groups="korv_base.group_korv_user"/>
+  <menuitem id="menu_hs" name="Heures supplémentaires" parent="korv_staffing.menu_korv_staffing_root" sequence="12" action="action_hs" groups="korv_base.group_korv_user"/>
+  <menuitem id="menu_coverage" name="Assurances, EPI et aptitude" parent="korv_staffing.menu_korv_staffing_root" sequence="13" action="action_requirements" groups="korv_base.group_korv_user"/>
+  <menuitem id="menu_ops_renewals" name="Renouvellements à traiter" parent="korv_staffing.menu_korv_staffing_root" sequence="17" action="action_renewal_requirements" groups="korv_base.group_korv_user,purchase.group_purchase_user"/>
+  <menuitem id="menu_ops_advances" name="Demandes et avances de mission" parent="korv_staffing.menu_korv_staffing_root" sequence="14" action="action_advances" groups="group_treasury_request"/>
+  <menuitem id="menu_ops_justifications" name="Justifications / restitutions" parent="korv_staffing.menu_korv_staffing_root" sequence="15" action="action_operations" groups="group_treasury_request"/>
+  <menuitem id="menu_recruitment" name="Recrutement" parent="korv_pilotage.menu_root" sequence="30" groups="hr_recruitment.group_hr_recruitment_user"/>
+  <menuitem id="menu_jobs" name="Mandats clients" parent="menu_recruitment" sequence="1" action="korv_staffing.action_korv_client_jobs" groups="hr_recruitment.group_hr_recruitment_user"/>
+  <menuitem id="menu_applicants" name="Candidatures" parent="menu_recruitment" sequence="2" action="action_applicants" groups="hr_recruitment.group_hr_recruitment_user"/>
+  <menuitem id="menu_hr" name="RH" parent="korv_pilotage.menu_root" sequence="40" groups="hr.group_hr_user"/>
+  <menuitem id="menu_employees" name="Collaborateurs" parent="menu_hr" sequence="1" action="action_employees" groups="hr.group_hr_user"/>
+  <menuitem id="menu_contracts" name="Contrats de travail" parent="menu_hr" sequence="2" action="action_contracts" groups="hr.group_hr_manager"/>
+  <menuitem id="menu_leaves" name="Congés et absences" parent="menu_hr" sequence="3" action="action_leaves" groups="hr.group_hr_user"/>
+  <menuitem id="menu_projects" name="Projets &amp; formation" parent="korv_pilotage.menu_root" sequence="50" groups="project.group_project_user,sales_team.group_sale_salesman"/>
+  <menuitem id="menu_project_list" name="Projets IT" parent="menu_projects" sequence="1" action="action_projects" groups="project.group_project_user"/>
+  <menuitem id="menu_project_tasks" name="Tâches et livrables" parent="menu_projects" sequence="2" action="action_tasks" groups="project.group_project_user"/>
+  <record id="korv_pilotage.menu_projects" model="ir.ui.menu">
+    <field name="parent_id" ref="menu_projects"/>
+    <field name="sequence">3</field>
+  </record>
+  <menuitem id="menu_training" name="Prestations de formation" parent="menu_projects" sequence="4" action="action_training" groups="sales_team.group_sale_salesman"/>
+  <record id="korv_pilotage.menu_finance" model="ir.ui.menu">
+    <field name="name">Finance &amp; Achats</field>
+    <field name="sequence">60</field>
+    <field name="groups_id" eval="[(6,0,[ref('base.group_user')])]"/>
+  </record>
+  <record id="korv_pilotage.menu_invoices" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6,0,[ref('account.group_account_invoice'),ref('account.group_account_readonly')])]"/>
+  </record>
+  <record id="korv_pilotage.menu_collection" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6,0,[ref('account.group_account_invoice'),ref('account.group_account_readonly')])]"/>
+  </record>
+  <menuitem id="menu_quick_invoice" name="Facture directe rapide" parent="korv_pilotage.menu_finance" sequence="0" action="action_quick_invoice" groups="account.group_account_invoice"/>
+  <menuitem id="menu_advances" name="Avances de mission" parent="korv_pilotage.menu_finance" sequence="4" action="action_advances" groups="group_treasury_request"/>
+  <menuitem id="menu_justifications" name="Justifications / restitutions" parent="korv_pilotage.menu_finance" sequence="5" action="action_operations" groups="group_treasury_request"/>
+  <menuitem id="menu_rebill" name="Frais à refacturer" parent="korv_pilotage.menu_finance" sequence="6" action="action_rebill" groups="group_treasury_finance"/>
+  <menuitem id="menu_treasury" name="Trésorerie et caisses" parent="korv_pilotage.menu_finance" sequence="7" action="action_treasury" groups="group_treasury_finance"/>
+  <menuitem id="menu_purchase" name="Achats et fournisseurs" parent="korv_pilotage.menu_finance" sequence="8" action="action_purchase" groups="purchase.group_purchase_user"/>
+  <menuitem id="menu_collective_purchase" name="Nouvel achat collectif MAD" parent="korv_pilotage.menu_finance" sequence="9" action="action_collective_purchase" groups="purchase.group_purchase_user"/>
+  <menuitem id="menu_ops_collective_purchase" name="Nouvel achat collectif MAD" parent="korv_staffing.menu_korv_staffing_root" sequence="16" action="action_collective_purchase" groups="purchase.group_purchase_user"/>
+  <menuitem id="menu_cra_purchase_costs" name="Imputations achats aux CRA" parent="korv_pilotage.menu_finance" sequence="10" action="action_cra_purchase_costs" groups="group_treasury_finance"/>
+  <menuitem id="menu_mad_purchase" name="Achats liés aux MAD" parent="korv_pilotage.menu_finance" sequence="9" action="action_mad_purchase_lines" groups="purchase.group_purchase_user"/>
+  <menuitem id="menu_coverage_purchase" name="Couvertures et EPI (suivi)" parent="korv_pilotage.menu_finance" sequence="10" action="action_requirements" groups="purchase.group_purchase_user"/>
+  <menuitem id="menu_expenses" name="Notes de frais" parent="korv_pilotage.menu_finance" sequence="11" action="action_expenses" groups="base.group_user"/>
+  <menuitem id="menu_expense_reports" name="Rapports de frais" parent="korv_pilotage.menu_finance" sequence="12" action="action_expense_reports" groups="base.group_user"/>
+  <record id="korv_staffing.menu_korv_client_jobs" model="ir.ui.menu">
+    <field name="active" eval="False"/>
+  </record>
+</odoo>

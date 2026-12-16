@@ -1,0 +1,15 @@
+// KORV design system — Odoo native views remain intact.
+:root { --korv-navy:#153653; --korv-blue:#1769a0; --korv-bg:#f3f6fa; --korv-line:#dfe7ef; }
+.o_web_client { background:var(--korv-bg); }
+.o_main_navbar { background:var(--korv-navy) !important; border-bottom:1px solid #264865; }
+.o_main_navbar .o_menu_brand, .o_main_navbar .o_nav_entry, .o_main_navbar .dropdown-toggle { color:#fff; }
+.o_main_navbar .o_menu_sections .dropdown-toggle:hover, .o_main_navbar .o_nav_entry:hover { background:#294f70; }
+.o_control_panel { background:#fff; border-bottom:1px solid var(--korv-line); }
+.o_form_view .o_form_sheet { border:1px solid var(--korv-line); border-radius:12px; box-shadow:0 3px 14px rgba(21,54,83,.06); }
+.o_form_view .o_form_statusbar { background:#fff; border-bottom:1px solid var(--korv-line); }
+.o_form_view .o_notebook .nav-link { color:#36566d; }
+.o_form_view .o_notebook .nav-link.active { color:var(--korv-blue); font-weight:600; }
+.o_list_view .o_list_table thead th { background:#edf3f8; color:#26445d; }
+.o_kanban_view .o_kanban_record { border-radius:9px; border-color:var(--korv-line); box-shadow:0 2px 6px rgba(21,54,83,.04); }
+.o_web_client .btn-primary { --bs-btn-bg:var(--korv-blue); --bs-btn-border-color:var(--korv-blue); --bs-btn-hover-bg:#125782; --bs-btn-hover-border-color:#125782; }
+.o_web_client .btn:focus-visible { outline:2px solid #267ab4; outline-offset:2px; }

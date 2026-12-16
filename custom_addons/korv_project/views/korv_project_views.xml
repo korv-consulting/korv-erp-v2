@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="edit_project_korv" model="ir.ui.view">
+        <field name="name">project.project.form.korv</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_korv_view_risks" type="object" class="oe_stat_button" icon="fa-exclamation-triangle">
+                    <field name="korv_open_risk_count" widget="statinfo" string="Risques ouverts"/>
+                </button>
+                <button name="action_korv_view_assignments" type="object" class="oe_stat_button" icon="fa-users"
+                        groups="korv_base.group_korv_user">
+                    <field name="korv_assignment_count" widget="statinfo" string="Consultants"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Pilotage" name="korv_steering">
+                    <field name="korv_critical_risk" invisible="1"/>
+                    <div class="alert alert-danger" role="alert" invisible="not korv_critical_risk">
+                        <i class="fa fa-exclamation-triangle me-1"/> Au moins un risque critique est ouvert sur ce projet.
+                    </div>
+                    <group>
+                        <group string="Engagement">
+                            <field name="korv_delivery_model"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="korv_budget_amount"/>
+                        </group>
+                        <group string="Consommation" groups="project.group_project_manager">
+                            <field name="korv_cost_to_date"/>
+                            <field name="korv_budget_consumed" widget="progressbar"/>
+                            <field name="korv_hours_consumed" widget="progressbar"/>
+                            <field name="korv_forecast_margin"/>
+                        </group>
+                    </group>
+                    <field name="korv_risk_ids" context="{'default_project_id': id}">
+                        <tree editable="bottom" decoration-danger="severity &gt;= 6 and state == 'open'"
+                              decoration-muted="state == 'closed'">
+                            <field name="name"/>
+                            <field name="category"/>
+                            <field name="probability"/>
+                            <field name="impact"/>
+                            <field name="severity"/>
+                            <field name="owner_id" widget="many2one_avatar_user"/>
+                            <field name="due_date"/>
+                            <field name="state"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_tree_korv" model="ir.ui.view">
+        <field name="name">project.project.tree.korv</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="korv_delivery_model" optional="show"/>
+                <field name="korv_budget_amount" optional="hide"/>
+                <field name="korv_budget_consumed" widget="progressbar" optional="show"
+                       groups="project.group_project_manager"/>
+                <field name="korv_open_risk_count" optional="show" string="Risques"/>
+                <field name="currency_id" column_invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_korv_project_risk_form" model="ir.ui.view">
+        <field name="name">korv.project.risk.form</field>
+        <field name="model">korv.project.risk</field>
+        <field name="arch" type="xml">
+            <form string="Risque">
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="Ex. Retard de livraison des accès client"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="project_id"/>
+                            <field name="partner_id"/>
+                            <field name="category"/>
+                            <field name="owner_id"/>
+                        </group>
+                        <group>
+                            <field name="probability"/>
+                            <field name="impact"/>
+                            <field name="severity"/>
+                            <field name="due_date"/>
+                        </group>
+                    </group>
+                    <field name="mitigation" placeholder="Plan de mitigation / actions correctives..."/>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_korv_project_risk_tree" model="ir.ui.view">
+        <field name="name">korv.project.risk.tree</field>
+        <field name="model">korv.project.risk</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="severity &gt;= 6 and state == 'open'" decoration-muted="state == 'closed'">
+                <field name="project_id"/>
+                <field name="partner_id" optional="show"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="severity"/>
+                <field name="owner_id" widget="many2one_avatar_user"/>
+                <field name="due_date"/>
+                <field name="state" widget="badge" decoration-danger="state == 'open'" decoration-success="state != 'open'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_korv_project_risk_search" model="ir.ui.view">
+        <field name="name">korv.project.risk.search</field>
+        <field name="model">korv.project.risk</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="owner_id"/>
+                <filter name="open" string="Ouverts" domain="[('state', '=', 'open')]"/>
+                <filter name="critical" string="Critiques" domain="[('severity', '&gt;=', 6)]"/>
+                <filter name="mine" string="Mes risques" domain="[('owner_id', '=', uid)]"/>
+                <group expand="0" string="Regrouper par">
+                    <filter name="group_project" string="Projet" context="{'group_by': 'project_id'}"/>
+                    <filter name="group_category" string="Catégorie" context="{'group_by': 'category'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_korv_project_risk" model="ir.actions.act_window">
+        <field name="name">Risques projets</field>
+        <field name="res_model">korv.project.risk</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+    </record>
+
+    <menuitem id="menu_korv_project_risk" name="Risques" parent="project.menu_main_pm"
+              action="action_korv_project_risk" sequence="15"/>
+</odoo>

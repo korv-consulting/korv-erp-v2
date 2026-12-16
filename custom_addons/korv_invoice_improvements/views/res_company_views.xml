@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Company view forms -->
+        <record id="view_company_form_invoice_improvements" model="ir.ui.view">
+            <field name="name">res.company.form.invoice.improvements</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="Factures KORV" name="invoice_settings">
+                        <group>
+                            <group string="Identifiants légaux">
+                                <field name="nui" placeholder="e.g., 1234567A89"/>
+                                <field name="rccm" placeholder="e.g., RC/SDE/2021/A12345"/>
+                            </group>
+                            <group string="Coordonnées">
+                                <field name="phone_reception" placeholder="e.g., +237 2 22 XX XX XX"/>
+                                <field name="email_general" placeholder="e.g., contact@korv.com"/>
+                            </group>
+                        </group>
+                    <group string="Pied de page et règlement"><field name="partner_id" invisible="1"/><field name="korv_invoice_bank_id"/><field name="korv_invoice_services"/><field name="korv_invoice_legal"/></group></page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

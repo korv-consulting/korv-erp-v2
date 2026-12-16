@@ -1,0 +1,7 @@
+<odoo>
+<record id="menu_classic" model="ir.ui.menu"><field name="active" eval="False"/></record>
+<record id="menu_monthly" model="ir.ui.menu"><field name="name">Historique V3 (lecture)</field><field name="groups_id" eval="[(6,0,[ref('group_pilotage_manager')])]"/></record>
+<record id="korv_staffing.menu_korv_staffing_root" model="ir.ui.menu"><field name="parent_id" ref="menu_root"/><field name="name">Opérations &amp; Staffing</field></record>
+<record id="action_cra_to_invoice" model="ir.actions.act_window"><field name="name">CRA à facturer</field><field name="res_model">korv.timesheet</field><field name="view_mode">tree,form</field><field name="domain">[('state','=','validated'),('invoice_id','=',False)]</field></record><menuitem id="menu_finance_cra" name="CRA à facturer" parent="menu_finance" action="action_cra_to_invoice" sequence="3" groups="account.group_account_invoice"/>
+<menuitem id="menu_projects" name="Risques projets" parent="menu_root" action="korv_project.action_korv_project_risk" sequence="35" groups="project.group_project_user"/>
+</odoo>

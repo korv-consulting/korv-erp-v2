@@ -1,0 +1,1 @@
+{'name': 'Contracts Management System', 'author': 'KORV Consulting', 'website': 'www.korv.consulting', 'category': 'Human Resources Application', 'summary': 'Contrats historiques KORV — sémantique salaire net conservée', 'depends': ['hr_contract'], 'data': ['views/contracts_view.xml'], 'installable': True, 'version': '17.0.4.0.0'}

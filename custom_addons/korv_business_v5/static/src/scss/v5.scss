@@ -1,0 +1,18 @@
+/* KORV V5: compatible LibSass; native Odoo forms and menu system remain intact. */
+.o_main_navbar .o_menu_sections, .o_main_navbar .o_menu_sections .dropdown-menu { background: #153653; }
+.o_main_navbar .o_menu_sections > *, .o_main_navbar .o_menu_sections .o_nav_entry, .o_main_navbar .o_menu_sections .dropdown-toggle { background-color: #153653 !important; color: #fff !important; }
+.o_main_navbar .o_menu_sections .dropdown-menu .dropdown-item { color: #fff; }
+.o_main_navbar .o_menu_sections .dropdown-menu .dropdown-item:hover, .o_main_navbar .o_menu_sections .dropdown-menu .dropdown-item:focus { background: #294f70; }
+.o_web_client .btn-primary { background-color:#1769a0; border-color:#1769a0; }
+.o_web_client .btn-outline-primary { color:#1769a0; border-color:#1769a0; }
+.kb-hero { padding:18px 22px; border-radius:12px; }
+.kb-hero h1 { color:#fff !important; font-size:26px; }
+.kb-kpis { grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; }
+.kb-kpi { min-height:110px; padding:13px; gap:5px; }
+.kb-kpi strong { font-size:20px; line-height:1.25; overflow-wrap:anywhere; }
+.kb-kpi small { margin-top:auto; }
+.kb-filters { padding:12px; margin:12px 0 8px; }
+.kb-side { max-height:100vh; overflow-y:auto; }
+.kb-side-nav button { padding:7px 9px; font-size:13px; }
+.kb-side p { margin:16px 8px 6px; }
+.kb-brand { margin-bottom:16px; }

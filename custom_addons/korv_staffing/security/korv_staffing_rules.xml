@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Un collaborateur sans droit KORV ne voit que ses propres missions / relevés -->
+    <record id="rule_korv_assignment_own" model="ir.rule">
+        <field name="name">Missions : les miennes</field>
+        <field name="model_id" ref="model_korv_assignment"/>
+        <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="rule_korv_assignment_all" model="ir.rule">
+        <field name="name">Missions : toutes (utilisateurs KORV)</field>
+        <field name="model_id" ref="model_korv_assignment"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('korv_base.group_korv_user')), (4, ref('account.group_account_invoice')), (4, ref('account.group_account_readonly'))]"/>
+    </record>
+    <record id="rule_korv_assignment_company" model="ir.rule">
+        <field name="name">Missions : multi-société</field>
+        <field name="model_id" ref="model_korv_assignment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_korv_timesheet_own" model="ir.rule">
+        <field name="name">Relevés : les miens</field>
+        <field name="model_id" ref="model_korv_timesheet"/>
+        <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="rule_korv_timesheet_all" model="ir.rule">
+        <field name="name">Relevés : tous (utilisateurs KORV)</field>
+        <field name="model_id" ref="model_korv_timesheet"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('korv_base.group_korv_user')), (4, ref('account.group_account_invoice')), (4, ref('account.group_account_readonly'))]"/>
+    </record>
+    <record id="rule_korv_timesheet_company" model="ir.rule">
+        <field name="name">Relevés : multi-société</field>
+        <field name="model_id" ref="model_korv_timesheet"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

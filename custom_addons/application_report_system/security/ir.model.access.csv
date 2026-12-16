@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_applicant_evaluation_line_user,applicant.evaluation.line.user,model_applicant_evaluation_line,hr_recruitment.group_hr_recruitment_user,1,1,1,1
+access_job_evaluation_criteria_user,job.evaluation.criteria.user,model_job_evaluation_criteria,hr_recruitment.group_hr_recruitment_user,1,1,1,1

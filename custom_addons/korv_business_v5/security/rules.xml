@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="rule_korv_cra_day_company" model="ir.rule">
+    <field name="name">korv.cra.day : sociétés autorisées</field>
+    <field name="model_id" ref="model_korv_cra_day"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+  </record>
+  <record id="rule_korv_cra_hs_company" model="ir.rule">
+    <field name="name">korv.cra.hs : sociétés autorisées</field>
+    <field name="model_id" ref="model_korv_cra_hs"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+  </record>
+  <record id="rule_korv_mission_advance_company" model="ir.rule">
+    <field name="name">korv.mission.advance : sociétés autorisées</field>
+    <field name="model_id" ref="model_korv_mission_advance"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+  </record>
+  <record id="rule_korv_advance_operation_company" model="ir.rule">
+    <field name="name">korv.advance.operation : sociétés autorisées</field>
+    <field name="model_id" ref="model_korv_advance_operation"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+  </record>
+  <record id="rule_korv_mad_requirement_company" model="ir.rule">
+    <field name="name">korv.mad.requirement : sociétés autorisées</field>
+    <field name="model_id" ref="model_korv_mad_requirement"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+  </record>
+  <record id="rule_korv_mission_advance_own" model="ir.rule">
+    <field name="name">korv_mission_advance : demandes personnelles</field>
+    <field name="model_id" ref="model_korv_mission_advance"/>
+    <field name="domain_force">[('requester_id','=',user.id)]</field>
+    <field name="groups" eval="[(4,ref('group_treasury_request'))]"/>
+  </record>
+  <record id="rule_korv_mission_advance_all" model="ir.rule">
+    <field name="name">korv_mission_advance : validation et finance</field>
+    <field name="model_id" ref="model_korv_mission_advance"/>
+    <field name="domain_force">[(1,'=',1)]</field>
+    <field name="groups" eval="[(4,ref('group_treasury_approve')),(4,ref('group_treasury_finance'))]"/>
+  </record>
+  <record id="rule_korv_advance_operation_own" model="ir.rule">
+    <field name="name">korv_advance_operation : demandes personnelles</field>
+    <field name="model_id" ref="model_korv_advance_operation"/>
+    <field name="domain_force">[('advance_id.requester_id','=',user.id)]</field>
+    <field name="groups" eval="[(4,ref('group_treasury_request'))]"/>
+  </record>
+  <record id="rule_korv_advance_operation_all" model="ir.rule">
+    <field name="name">korv_advance_operation : validation et finance</field>
+    <field name="model_id" ref="model_korv_advance_operation"/>
+    <field name="domain_force">[(1,'=',1)]</field>
+    <field name="groups" eval="[(4,ref('group_treasury_approve')),(4,ref('group_treasury_finance'))]"/>
+  </record>
+  <record id="rule_assignment_purchase" model="ir.rule">
+    <field name="name">Achats : affectations autorisées</field>
+    <field name="model_id" ref="korv_staffing.model_korv_assignment"/>
+    <field name="domain_force">[(1,'=',1)]</field>
+    <field name="groups" eval="[(4,ref('purchase.group_purchase_user')),(4,ref('group_treasury_request')),(4,ref('group_treasury_approve')),(4,ref('group_treasury_finance'))]"/>
+    <field name="perm_read" eval="True"/>
+    <field name="perm_write" eval="False"/>
+    <field name="perm_create" eval="False"/>
+    <field name="perm_unlink" eval="False"/>
+  </record>
+<record id="rule_cra_purchase_company" model="ir.rule"><field name="name">Imputations achats CRA : sociétés autorisées</field><field name="model_id" ref="model_korv_cra_purchase_cost"/><field name="domain_force">[('company_id','in',company_ids)]</field></record>
+</odoo>

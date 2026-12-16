@@ -1,0 +1,62 @@
+name: korv_erp_production
+
+services:
+  db:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: ${DB_USER:?Set DB_USER in .env.production}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env.production}
+    volumes:
+      - korv_prod_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  odoo:
+    image: odoo:17.0
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      PORT: 5432
+      USER: ${DB_USER:?Set DB_USER in .env.production}
+      PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env.production}
+    expose:
+      - "8069"
+    volumes:
+      - korv_prod_data:/var/lib/odoo
+      - ./custom_addons:/mnt/extra-addons:ro
+    command:
+      - odoo
+      - --proxy-mode
+      - --no-database-list
+      - --db-filter=${ODOO_DB_FILTER:?Set ODOO_DB_FILTER in .env.production}
+      - --admin-passwd=${ODOO_MASTER_PASSWORD:?Set ODOO_MASTER_PASSWORD in .env.production}
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - odoo
+    environment:
+      ODOO_DOMAIN: ${ODOO_DOMAIN:?Set ODOO_DOMAIN in .env.production}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - korv_caddy_data:/data
+      - korv_caddy_config:/config
+
+volumes:
+  korv_prod_db:
+  korv_prod_data:
+  korv_caddy_data:
+  korv_caddy_config:

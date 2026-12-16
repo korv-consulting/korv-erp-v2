@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_korv_payroll" model="ir.ui.view">
+        <field name="name">res.company.form.korv.payroll</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Paie Cameroun" name="korv_payroll" groups="korv_base.group_korv_manager">
+                    <div class="alert alert-info" role="alert">
+                        Taux en vigueur 2026 pré-remplis (CNPS, IRPP, CAC, CFC, FNE). Vérifiez votre taux
+                        accidents du travail (groupe de risque) et faites valider les barèmes RAV / TDL par votre expert paie.
+                    </div>
+                    <group>
+                        <group string="Autorisation (recette)"><field name="korv_payroll_enabled" groups="base.group_system"/></group><group string="CNPS">
+                            <field name="korv_pay_cnps_ceiling"/>
+                            <field name="korv_pay_cnps_employee_rate"/>
+                            <field name="korv_pay_cnps_pvid_employer_rate"/>
+                            <field name="korv_pay_cnps_pf_rate"/>
+                            <field name="korv_pay_cnps_at_rate"/>
+                        </group>
+                        <group string="Fiscalité">
+                            <field name="korv_pay_irpp_threshold"/>
+                            <field name="korv_pay_professional_abatement"/>
+                            <field name="korv_pay_annual_abatement"/>
+                            <field name="korv_pay_cac_rate"/>
+                            <field name="korv_pay_cfc_employee_rate"/>
+                            <field name="korv_pay_cfc_employer_rate"/>
+                            <field name="korv_pay_fne_rate"/>
+                        </group>
+                        <group string="Calendrier">
+                            <field name="korv_pay_month_days"/>
+                            <field name="korv_pay_working_days"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

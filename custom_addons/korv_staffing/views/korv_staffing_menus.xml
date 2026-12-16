@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_korv_staffing_root" name="Staffing"
+              web_icon="korv_staffing,static/description/icon.png"
+              groups="korv_base.group_korv_user" sequence="25"/>
+
+    <menuitem id="menu_korv_staffing_operations" name="Missions" parent="menu_korv_staffing_root" sequence="10"/>
+    <menuitem id="menu_korv_assignment" name="Missions" parent="menu_korv_staffing_operations"
+              action="action_korv_assignment" sequence="10"/>
+    <menuitem id="menu_korv_timesheet" name="Relevés d'activité (CRA)" parent="menu_korv_staffing_operations"
+              action="action_korv_timesheet" sequence="20"/>
+    <menuitem id="menu_korv_timesheet_generate" name="Générer les CRA du mois" parent="menu_korv_staffing_operations"
+              action="action_korv_timesheet_generate" sequence="30"/>
+
+    <menuitem id="menu_korv_staffing_people" name="Consultants" parent="menu_korv_staffing_root" sequence="20"/>
+    <menuitem id="menu_korv_consultants" name="Tous les consultants" parent="menu_korv_staffing_people"
+              action="action_korv_consultants" sequence="10"/>
+    <menuitem id="menu_korv_bench" name="Intercontrat" parent="menu_korv_staffing_people"
+              action="action_korv_bench" sequence="20"/>
+    <menuitem id="menu_korv_client_jobs" name="Mandats de recrutement" parent="menu_korv_staffing_people"
+              action="action_korv_client_jobs" sequence="30"/>
+</odoo>

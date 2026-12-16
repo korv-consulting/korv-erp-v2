@@ -1,0 +1,345 @@
+
+.korv-invoice-title {
+    border-bottom: 3px solid #054090;
+    padding-bottom: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.korv-invoice-heading {
+    margin: 0 0 18px;
+    padding: 18px 20px 14px;
+    text-align: left;
+    border: 1px solid #e7edf3;
+    border-radius: 10px;
+    background: #fbfcfe;
+}
+
+.korv-document-title {
+    margin: 0;
+    color: #213547;
+    font-size: 25px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.korv-document-number {
+    margin: 8px 0 2px;
+    color: #55748a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.korv-invoice-summary {
+    margin: 0 0 16px;
+    padding: 0;
+    color: #34495a;
+}
+
+.korv-invoice-summary h4 {
+    margin: 0 0 4px;
+    color: #213547;
+    font-size: 16px;
+}
+
+.korv-invoice-object {
+    margin: 0 0 12px;
+    color: #667985;
+}
+
+.korv-invoice-object strong {
+    display: block;
+    margin-bottom: 2px;
+    color: #55748a;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.korv-party-grid {
+    margin: 0 -4px;
+}
+
+.korv-party-card {
+    display: flex;
+    flex-direction: column;
+    margin: 0 4px;
+    padding: 12px 14px;
+    width: calc(50% - 8px);
+    min-height: 92px;
+    border: 1px solid #edf1f4;
+    border-radius: 8px;
+    background: #fdfefe;
+    color: #667985;
+    font-size: 10.5px;
+    line-height: 1.45;
+}
+
+.korv-party-label {
+    margin-bottom: 5px;
+    color: #7c93a3;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.korv-party-name {
+    margin-bottom: 3px;
+    color: #213547;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.korv-party-meta {
+    display: block;
+}
+
+/* Company and partner info block */
+.korv-identifiers-block {
+    border: 1px solid #e0e0e0;
+    border-radius: 5px;
+    padding: 15px;
+    background-color: #f9f9f9;
+    margin-bottom: 20px;
+}
+
+.korv-identifiers-block .block-title {
+    color: #054090;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.korv-identifiers-block .info-row {
+    font-size: 11px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.korv-identifiers-block .info-label {
+    color: #666;
+    font-size: 10px;
+}
+
+.korv-identifiers-block .info-value {
+    font-weight: bold;
+    color: #333;
+}
+
+
+.korv-footer {
+    border-top: 3px solid #054090;
+    margin-top: 40px;
+    padding-top: 20px;
+    padding-bottom: 10px;
+}
+
+.korv-footer-company-name {
+    font-size: 12px;
+    color: #054090;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.korv-footer-identifiers {
+    font-size: 10px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.korv-footer-address {
+    font-size: 10px;
+    color: #666;
+    margin-top: 5px;
+}
+
+.korv-footer-contact {
+    font-size: 10px;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* Table styling */
+.o_main_table {
+    border-collapse: collapse;
+}
+
+.o_main_table thead {
+    background-color: #f0f0f0;
+    border-bottom: 2px solid #054090;
+}
+
+.o_main_table thead th {
+    color: #054090;
+    font-weight: bold;
+    padding: 12px;
+    text-align: left;
+    font-size: 11px;
+}
+
+.o_main_table tbody tr {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.o_main_table tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+/* Tax totals styling */
+.o_subtotal {
+    font-weight: bold;
+    border-top: 1px solid #ddd;
+    background-color: #f9f9f9;
+}
+
+.o_total {
+    font-weight: bold;
+    font-size: 12px;
+    background-color: #e8f4ff;
+    border-top: 2px solid #054090;
+    border-bottom: 2px solid #054090;
+}
+
+/* Page break handling */
+.avoid-page-break-inside {
+    page-break-inside: avoid;
+}
+
+/* Proforma watermark */
+.proforma-watermark {
+    opacity: 0.1;
+    position: absolute;
+    font-size: 100px;
+    color: #054090
+ ;
+    font-weight: bold;
+    transform: rotate(-45deg);
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+}
+
+/* QR Code styling */
+#qrcode {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+#qrcode_image {
+    display: inline-block;
+}
+
+#qrcode_image img {
+    max-width: 150px;
+    height: auto;
+}
+
+
+.invoice-address-block {
+    border: 1px solid #e0e0e0;
+    padding: 10px;
+    border-radius: 3px;
+    background-color: #fafafa;
+}
+
+/* Information grid styling */
+#informations {
+    background-color: #fafafa;
+    padding: 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 3px;
+}
+
+#informations div {
+    margin-bottom: 10px;
+}
+
+#informations strong {
+    color: #0066cc;
+}
+
+/* Print-specific styles */
+@media print {
+    body {
+        margin: 0;
+        padding: 0;
+    }
+    
+    .page {
+        page-break-after: always;
+        margin: 0;
+    }
+    
+    .korv-footer {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+    }
+}
+
+/* Light, modern invoice presentation */
+.page {
+    color: #405565;
+    font-size: 10.5px;
+}
+
+#informations {
+    margin: 8px 0 14px;
+    padding: 10px 12px;
+    border: 1px solid #edf1f4;
+    border-radius: 8px;
+    background: #fbfcfd;
+}
+
+#informations div {
+    margin-bottom: 4px;
+}
+
+#informations strong {
+    color: #55748a;
+}
+
+.o_main_table {
+    border-collapse: collapse;
+    border: 0;
+}
+
+.o_main_table thead {
+    border: 0;
+    background: #f1f5f8;
+}
+
+.o_main_table thead th {
+    padding: 9px 8px;
+    border: 0;
+    border-bottom: 1px solid #dfe7ed;
+    color: #55748a;
+    font-size: 9.5px;
+    font-weight: 700;
+}
+
+.o_main_table tbody td {
+    padding: 8px;
+    border: 0;
+    border-bottom: 1px solid #edf1f4;
+}
+
+.o_subtotal,
+.o_total {
+    border: 0;
+}
+
+.o_total {
+    background: #eef4f7;
+    color: #213547;
+}
+
+.korv-invoice-summary + #informations {
+    margin-top: 12px;
+}

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="korv_report_invoice_document" inherit_id="account.report_invoice_document">
+
+            <!-- Xpath 1 : titre - numéro facture - réf commande -->
+            <xpath expr="//h2" position="replace">
+                <div class="korv-invoice-heading">
+
+                    <!-- 1. Type de document -->
+                    <h2 class="korv-document-title">
+                        <t t-if="o.move_type == 'out_invoice' and o.state == 'draft'">
+                            <span>FACTURE PROFORMA</span>
+                        </t>
+                        <t t-elif="o.move_type == 'out_invoice' and o.state == 'posted'">
+                            <span>FACTURE</span>
+                        </t>
+                        <t t-elif="o.move_type == 'out_invoice' and o.state == 'cancel'">
+                            <span class="text-muted">FACTURE ANNULÉE</span>
+                        </t>
+                        <t t-elif="o.move_type == 'out_refund' and o.state == 'posted'">
+                            <span>AVOIR</span>
+                        </t>
+                        <t t-elif="o.move_type == 'out_refund' and o.state == 'draft'">
+                            <span>AVOIR PROFORMA</span>
+                        </t>
+                        <t t-elif="o.move_type == 'out_refund' and o.state == 'cancel'">
+                            <span class="text-muted">AVOIR ANNULÉ</span>
+                        </t>
+                        <t t-elif="o.move_type == 'in_refund'">
+                            <span>AVOIR FOURNISSEUR</span>
+                        </t>
+                        <t t-elif="o.move_type == 'in_invoice'">
+                            <span>FACTURE FOURNISSEUR</span>
+                        </t>
+                    </h2>
+
+                    <!-- 2. N° facture -->
+                    <t t-if="o.name != '/'">
+                        <p class="korv-document-number">
+                            N° <t t-esc="o.name"/>
+                        </p>
+                    </t>
+
+                    <!-- 3. Réf. commande -->
+                    <t t-if="o.invoice_origin">
+                        <p style="margin: 0; font-size: 12px; color: #666;">
+                            Réf. commande : <t t-esc="o.invoice_origin"/>
+                        </p>
+                    </t>
+
+                </div>
+            </xpath>
+
+            <!-- Xpath 2 : supprime le bloc origine (numero de  la commande) -->
+            <xpath expr="//div[@name='origin']" position="replace">
+            </xpath>
+
+            <!-- Xpath 3a : NIU — adresse livraison différente -->
+            <xpath expr="//div[@id='partner_vat_address_not_same_as_shipping']//t[@t-else='']" position="replace">
+                <t t-else="">NIU</t>
+            </xpath>
+
+            <!-- Xpath 3b : NIU — adresse livraison identique -->
+            <xpath expr="//div[@id='partner_vat_address_same_as_shipping']//t[@t-else='']" position="replace">
+                <t t-else="">NIU</t>
+            </xpath>
+
+            <!-- Xpath 3c : NIU — sans adresse livraison -->
+            <xpath expr="//div[@id='partner_vat_no_shipping']//t[@t-else='']" position="replace">
+                <t t-else="">NIU</t>
+            </xpath>
+
+        </template>
+    </data>
+</odoo>

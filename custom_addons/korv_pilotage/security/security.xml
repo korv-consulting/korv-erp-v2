@@ -1,0 +1,5 @@
+<odoo>
+  <record id="group_pilotage_user" model="res.groups"><field name="name">KORV / Pilotage opérationnel</field><field name="implied_ids" eval="[(4, ref('base.group_user'))]"/></record>
+  <record id="group_pilotage_manager" model="res.groups"><field name="name">KORV / Responsable pilotage</field><field name="implied_ids" eval="[(4, ref('group_pilotage_user'))]"/></record>
+  <record id="rule_monthly_company" model="ir.rule"><field name="name">KORV prestations : sociétés autorisées</field><field name="model_id" ref="model_korv_monthly_service"/><field name="domain_force">[('company_id','in',company_ids)]</field></record>
+</odoo>

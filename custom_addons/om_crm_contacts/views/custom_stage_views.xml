@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stage_custom_form" model="ir.ui.view">
+        <field name="name">crm.stage.form</field>
+        <field name="model">crm.stage</field>
+        <field name="inherit_id" ref="crm.crm_stage_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='team_id']" position="after">
+                <field name="active" />
+                <field name="korv_reminder_days"/>
+                <field name="korv_require_amount"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_stage_custom_tree" model="ir.ui.view">
+        <field name="name">crm.stage.custom.tree</field>
+        <field name="model">crm.stage</field>
+        <field name="inherit_id" ref="crm.crm_stage_tree" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='team_id']" position="after">
+                <field name="active" widget="boolean_toggle"/>
+                <field name="korv_reminder_days"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm.crm_stage_action" model="ir.actions.act_window">
+        <field name="context">{'active_test': False}</field>
+    </record>
+    
+</odoo>

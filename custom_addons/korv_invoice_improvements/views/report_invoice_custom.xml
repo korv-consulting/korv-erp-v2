@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+ <template id="report_invoice_document_custom_2" inherit_id="account.report_invoice_document" priority="85">
+  <xpath expr="//div[@id='informations']" position="before">
+   <div t-if="o.move_type in ('out_invoice','out_refund')" class="korv-invoice-summary">
+    <h4 t-if="o.invoice_title" t-field="o.invoice_title"/>
+    <p t-if="o.invoice_subject" class="korv-invoice-object"><strong>Objet</strong><span t-field="o.invoice_subject"/></p>
+    <div class="row korv-party-grid">
+     <div class="col-6 korv-party-card">
+      <strong class="korv-party-label">Émetteur</strong>
+      <span class="korv-party-name" t-field="o.company_id.name"/>
+      <span t-field="o.company_id.street"/> <span t-field="o.company_id.city"/>
+      <t t-if="o.company_id.nui"><span class="korv-party-meta">NIU : <span t-field="o.company_id.nui"/></span></t>
+      <t t-if="o.company_id.rccm"><span class="korv-party-meta">RCCM : <span t-field="o.company_id.rccm"/></span></t>
+     </div>
+     <div class="col-6 korv-party-card">
+      <strong class="korv-party-label">Facturé à</strong>
+      <span class="korv-party-name" t-field="o.partner_id.name"/>
+      <span t-field="o.partner_id.street"/>
+      <span t-field="o.partner_id.city"/>
+      <t t-if="o.partner_id.nui"><span class="korv-party-meta">NIU : <span t-field="o.partner_id.nui"/></span></t>
+      <t t-if="o.partner_id.rccm"><span class="korv-party-meta">RCCM : <span t-field="o.partner_id.rccm"/></span></t>
+     </div>
+    </div>
+   </div>
+  </xpath>
+  <xpath expr="//div[@id='payment_term']" position="after">
+   <div t-if="o.move_type in ('out_invoice','out_refund')" style="clear:both;font-size:11px;color:#18354c">
+    <p t-if="not o.company_id.display_invoice_amount_total_words"><strong>Montant en lettres : </strong><span t-field="o.amount_total_words"/></p>
+    <t t-set="korv_bank" t-value="o.partner_bank_id or o.company_id.korv_invoice_bank_id"/>
+    <div t-if="o.move_type == 'out_invoice' and korv_bank and korv_bank.partner_id == o.company_id.partner_id" style="background:#edf3f7;padding:9px;border-radius:4px;page-break-inside:avoid">
+      <h5 style="color:#173952">Coordonnées bancaires</h5><p><strong>Banque : </strong><span t-field="korv_bank.bank_id.name"/> | <strong>Titulaire : </strong><span t-field="korv_bank.partner_id.name"/></p>
+      <table class="table table-sm table-bordered" style="font-size:10px"><thead><tr><th>Code banque</th><th>Code guichet</th><th>N° de compte / IBAN</th><th>Clé RIB</th><th>SWIFT/BIC</th><th>Devise du compte</th></tr></thead><tbody><tr><td><span t-field="korv_bank.korv_bank_code"/></td><td><span t-field="korv_bank.bank_branch_code"/></td><td><span t-field="korv_bank.acc_number"/></td><td><span t-field="korv_bank.rib_key"/></td><td><span t-field="korv_bank.bank_id.bic"/></td><td t-out="(korv_bank.currency_id or o.company_id.currency_id).name"/></tr></tbody></table>
+    </div>
+    <div class="row" style="margin-top:12px;border-top:1px solid #173952;padding-top:8px;page-break-inside:avoid">
+     <div class="col-6" t-if="o.company_id.korv_invoice_services"><strong>Nos domaines d’intervention</strong><div style="white-space:pre-line" t-out="o.company_id.korv_invoice_services"/></div>
+     <div class="col-6"><strong t-field="o.company_id.name"/><div style="white-space:pre-line" t-out="o.company_id.korv_invoice_legal or ''"/><p t-if="o.company_id.phone_reception or o.company_id.email_general"><span t-field="o.company_id.phone_reception"/><br/><span t-field="o.company_id.email_general"/></p></div>
+    </div>
+   </div>
+  </xpath>
+ </template>
+</odoo>
